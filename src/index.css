@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+.font-handwriting {
+  font-family: 'Caveat', cursive;
+}
+
+.font-signature {
+  font-family: 'Reenie Beanie', cursive;
+}
+
+.paper-sheet {
+  position: relative;
+  background-color: #fbf6ea;
+  background-image:
+    /* Subtle paper grain */
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E"),
+    /* Faint horizontal fold crease in the middle */
+    linear-gradient(
+      to bottom,
+      transparent 49.5%,
+      rgba(120, 95, 65, 0.08) 50%,
+      rgba(255, 255, 255, 0.35) 50.4%,
+      transparent 51%
+    ),
+    /* Vertical red margin line */
+    linear-gradient(
+      90deg,
+      transparent 42px,
+      rgba(205, 92, 92, 0.28) 42px,
+      rgba(205, 92, 92, 0.28) 43px,
+      transparent 43px
+    ),
+    /* Horizontal ruled lines (32px spacing) */
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 31px,
+      rgba(120, 148, 180, 0.22) 32px
+    );
+  color: #241e19;
+  border: 1px solid #e6dbc5;
+  box-shadow:
+    inset 0 0 45px rgba(156, 122, 74, 0.14),
+    0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* Optional masking tape at the top */
+.paper-tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 110px;
+  height: 26px;
+  background: rgba(242, 232, 205, 0.72);
+  border-left: 1px dashed rgba(160, 140, 110, 0.3);
+  border-right: 1px dashed rgba(160, 140, 110, 0.3);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(1px);
+}
+
+/* Frosted glass sealed envelope cover */
+/* Realistic heavyweight cotton-paper envelope */
+.real-envelope {
+  position: relative;
+  background-color: #f3eadc;
+  background-image:
+    /* Fine cotton paper fiber grain */
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E"),
+    /* Subtle diagonal side-flap seams on the envelope body */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 240' preserveAspectRatio='none'%3E%3Cpath d='M0,240 L115,130 M300,240 L185,130' stroke='%238c7355' stroke-opacity='0.14' stroke-width='1'/%3E%3C/svg%3E"),
+    /* Warm natural lighting gradient */
+    linear-gradient(165deg, #f8f2e7 0%, #efe4d2 60%, #e7d9c3 100%);
+  background-size: 180px 180px, 100% 100%, 100% 100%;
+  border: 1px solid #d9cbb3;
+  border-radius: 6px;
+  color: #2b2118;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 0 28px rgba(138, 106, 67, 0.14),
+    0 2px 4px rgba(0, 0, 0, 0.12),
+    0 14px 28px -8px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s ease;
+}
+
+/* Folded top V-flap with realistic cast shadow onto the paper */
+.real-envelope::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 82px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 82' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='flap' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f7f0e4'/%3E%3Cstop offset='100%25' stop-color='%23eadcc7'/%3E%3C/linearGradient%3E%3Cfilter id='flapShadow' x='-10%25' y='-10%25' width='120%25' height='150%25'%3E%3CfeDropShadow dx='0' dy='4' stdDeviation='3.5' flood-color='%233d2b17' flood-opacity='0.22'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M0,0 L150,72 L300,0 Z' fill='url(%23flap)' filter='url(%23flapShadow)'/%3E%3Cpath d='M0,0 L150,72 L300,0' fill='none' stroke='%23ffffff' stroke-opacity='0.55' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.real-envelope:hover {
+  transform: translateY(-7px) rotate(0deg) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 0 24px rgba(138, 106, 67, 0.1),
+    0 22px 38px -10px rgba(0, 0, 0, 0.45);
+}
+
+/* Organic melted crimson wax seal */
+.real-wax-seal {
+  position: relative;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  /* Slightly imperfect hand-poured wax shape */
+  border-radius: 47% 53% 51% 49% / 49% 46% 54% 51%;
+  background: radial-gradient(
+    circle at 32% 28%,
+    #c93846 0%,
+    #8f1826 55%,
+    #570a14 100%
+  );
+  box-shadow:
+    inset 0 2px 3px rgba(255, 190, 190, 0.35),
+    inset 0 -3px 5px rgba(35, 2, 6, 0.65),
+    0 4px 8px rgba(45, 18, 10, 0.38),
+    0 1px 2px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f6dec6;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Inner stamped rim inside the wax */
+.real-wax-seal::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(60, 5, 12, 0.45);
+  box-shadow: inset 0 1px 1px rgba(255, 210, 210, 0.22);
+  pointer-events: none;
+}
+
+.real-envelope:hover .real-wax-seal {
+  transform: scale(1.08) rotate(-5deg);
+}
+
+/* Perforated vintage postage stamp */
+.postage-stamp {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  padding: 3px 6px;
+  background: #faf5eb;
+  border: 1.5px dotted #b7a285;
+  box-shadow: 0 1px 2px rgba(60, 40, 20, 0.14);
+  font-size: 9px;
+  font-family: ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  color: #7c6347;
+  text-transform: uppercase;
+  transform: rotate(2deg);
+  user-select: none;
+}
