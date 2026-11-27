@@ -57,7 +57,7 @@ const CONFIG = {
   birthday: { year: 2026, month: 12, day: 28 },
   togetherSince: "2026-09-05",
   passcode: "5611",
-  showDevControls: true, // ⚠️ set to false before you send it to her!
+  showDevControls: false, // ⚠️ set to false before you send it to her!
   defaultMode: "dark" as "dark" | "light",
 
   /* ── 2. PHOTOS ───────────────────────────────────────────────────────────── */
