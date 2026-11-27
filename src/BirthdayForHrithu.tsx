@@ -35,7 +35,7 @@ import {
   Sun,
 } from "lucide-react";
 
-import Hero from "./assets/hrithu.png";
+import Hero from "./assets/hrithu.PNG";
 import Song from "./assets/song.mp3";
 import train from "./assets/train.JPG";
 import rose from "./assets/rose.JPG";
