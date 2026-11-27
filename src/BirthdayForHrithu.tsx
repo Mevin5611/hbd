@@ -33,11 +33,18 @@ import {
   Coffee,
   Moon,
   Sun,
-  ExternalLink,
 } from "lucide-react";
 
 import Hero from "./assets/hrithu.png";
 import Song from "./assets/song.mp3";
+import train from "./assets/train.JPG";
+import rose from "./assets/rose.JPG";
+import ride from "./assets/ride.JPG";
+import tly from "./assets/tly.JPG";
+import mirror from "./assets/mirror.JPG";
+import kurinji from "./assets/kurinji.JPG";
+import cafe1 from "./assets/cafe1.JPG";
+import cafe2 from "./assets/cafe2.JPG";
 
 /* ════════════════════════════════════════════════════════════════════════════
    ✏️  CUSTOMIZE EVERYTHING HERE  ✏️
@@ -64,10 +71,14 @@ const CONFIG = {
   images: {
     hero: "./assets/hrithu.png", // big photo at the top
     songCover: "/photos/stargazing.jpg", // small cover art in the song section
-    moment1: "/photos/cafe.jpg", // polaroid 1
-    moment2: "/photos/beach.jpg", // polaroid 2
-    moment3: "/photos/mountain.jpg", // polaroid 3
-    moment4: "/photos/stargazing.jpg", // polaroid 4
+    moment1: train, // polaroid 1
+    moment2: rose, // polaroid 2
+    moment3: mirror, // polaroid 3
+    moment4: ride, // polaroid 4
+    moment5: kurinji, // polaroid 5
+    moment6: tly, // polaroid 6
+    moment7: cafe1, // polaroid 6
+    moment8: cafe2, // polaroid 6
   },
 
   /* ── 3. LOCKED COUNTDOWN SCREEN ──────────────────────────────────────────── */
@@ -126,110 +137,131 @@ const CONFIG = {
 
   /* ── 8. "OPEN WHEN…" LETTERS ─────────────────────────────────────────────── */
   openWhen: [
-  {
-    id: "miss",
-    icon: "mail",
-    title: "When the miles between us feel too long",
-    teaser: "For when the distance between Kannur, Palakkad feels too heavy.",
-    letter:
-      "My Hrithu, close your eyes and go back to that early morning on October 1st. Feel the cold wind on the scooter from Kochi to Munnar, just you and me on the road to see the Neelakurinji. Even when we are miles apart and it feels unfair, you are always right here with me. I’m counting down every single day until I don't have to miss you through a screen anymore.",
-  },
-  {
-    id: "fight",
-    icon: "heart",
-    title: "When we fight and everything feels heavy",
-    teaser: "For when my overthinking gets in the way and everything feels messy.",
-    letter:
-      "I’m sorry, Hrithu. I know we’ve fought and broken up more times than we should have, and I know sometimes—like that day in Thalassery—I try to make things right in the wrong way and end up hurting you instead. Please never doubt that I love you. Even when I mess up or let my own thoughts ruin the moment, I am still learning how to love you better. Take a breath, and remember I am always on your side.",
-  },
-  {
-    id: "tired",
-    icon: "moon",
-    title: "When the day drains all your energy",
-    teaser: "For when college, life, or the world just feels like too much.",
-    letter:
-      "Put your phone down after this, take a deep breath, and just rest, my love. You carry so much on your shoulders, and I am so proud of how hard you try every single day. You don’t have to be strong with me. Whenever you're ready, tell me everything—the good and the bad, just like we always have. You are safe with me, always.",
-  },
-  {
-    id: "sleepless",
-    icon: "coffee",
-    title: "When it's late and you wish we were talking",
-    teaser: "For midnight overthinking and quiet nights.",
-    letter:
-      "Remember when we first started talking after that one 'hey' message, and four hours felt like four minutes? Nothing has changed—I’d still stay up all night just to listen to you talk. Whenever sleep won’t come, remember how we swore we wouldn’t fall in love and still did anyway. Think about our next road trip, smile a little, and get some rest. I’m always yours, Hrithu.",
-  },
-],
+    {
+      id: "miss",
+      icon: "mail",
+      title: "When the miles between us feel too long",
+      teaser: "For when the distance between Kannur, Palakkad feels too heavy.",
+      letter:
+        "My Hrithu, close your eyes and go back to that early morning on October 1st. Feel the cold wind on the scooter from Kochi to Munnar, just you and me on the road to see the Neelakurinji. Even when we are miles apart and it feels unfair, you are always right here with me. I’m counting down every single day until I don't have to miss you through a screen anymore.",
+    },
+    {
+      id: "fight",
+      icon: "heart",
+      title: "When we fight and everything feels heavy",
+      teaser:
+        "For when my overthinking gets in the way and everything feels messy.",
+      letter:
+        "I’m sorry, Hrithu. I know we’ve fought and broken up more times than we should have, and I know sometimes—like that day in Thalassery—I try to make things right in the wrong way and end up hurting you instead. Please never doubt that I love you. Even when I mess up or let my own thoughts ruin the moment, I am still learning how to love you better. Take a breath, and remember I am always on your side.",
+    },
+    {
+      id: "tired",
+      icon: "moon",
+      title: "When the day drains all your energy",
+      teaser: "For when college, life, or the world just feels like too much.",
+      letter:
+        "Put your phone down after this, take a deep breath, and just rest, my love. You carry so much on your shoulders, and I am so proud of how hard you try every single day. You don’t have to be strong with me. Whenever you're ready, tell me everything—the good and the bad, just like we always have. You are safe with me, always.",
+    },
+    {
+      id: "sleepless",
+      icon: "coffee",
+      title: "When it's late and you wish we were talking",
+      teaser: "For midnight overthinking and quiet nights.",
+      letter:
+        "Remember when we first started talking after that one 'hey' message, and four hours felt like four minutes? Nothing has changed—I’d still stay up all night just to listen to you talk. Whenever sleep won’t come, remember how we swore we wouldn’t fall in love and still did anyway. Think about our next road trip, smile a little, and get some rest. I’m always yours, Hrithu.",
+    },
+  ],
 
   /* ── 9. POLAROID MOMENTS 📸 (add / remove freely) ───────────────────────── */
   moments: [
-  {
-    image: "moment1",
-    title: "The first time I saw you",
-    timestamp: "30 Sep · Train Journey",
-    location: "On the Train",
-    tag: "First meet",
-    hearts: 28,
-    caption:
-      "After all those endless chats where four hours felt like four minutes, finally seeing you in person on that train felt unreal. My heart was racing, and for the first time, there was no screen between us.",
-  },
-  {
-    image: "moment2",
-    title: "Your first rose and sweets",
-    timestamp: "30 Sep · First Gift",
-    location: "Right Beside You",
-    tag: "Sweet beginnings",
-    hearts: 34,
-    caption:
-      "Handing you your first rose and the sweets I brought for you—watching that shy, genuine smile light up your face made every bit of nervousness disappear.",
-  },
-  {
-    image: "moment3",
-    title: "Our very first ride together",
-    timestamp: "01 Oct · Early Morning",
-    location: "Kochi to Munnar",
-    tag: "First ride",
-    hearts: 42,
-    caption:
-      "Cold morning air, the open road ahead of us, and you sitting right behind me on the scooter. Having you that close felt like the safest, happiest place in the world.",
-  },
-  {
-    image: "moment4",
-    title: "Our first mirror picture",
-    timestamp: "01 Oct · Together",
-    location: "In the Same Frame",
-    tag: "Favorite frame",
-    hearts: 39,
-    caption:
-      "Standing side by side in front of the mirror, finally seeing us together in real life instead of miles apart. I still look back at this photo whenever I miss you.",
-  },
-  {
-    image: "moment5",
-    title: "Chasing Neelakurinji in Munnar",
-    timestamp: "01 Oct · Unforgettable",
-    location: "Munnar, Kerala",
-    tag: "First trip",
-    hearts: 56,
-    caption:
-      "Going all the way from Kochi to Munnar just to see the Neelakurinji bloom with you. That trip—and the day before it—will always be the happiest memory I carry in my heart.",
-  },
-  {
-    image: "moment6",
-    title: "When you came to Thalassery",
-    timestamp: "My Hometown",
-    location: "Thalassery, Kannur",
-    tag: "My homeland",
-    hearts: 48,
-    caption:
-      "Even though that day didn’t go the way I hoped and my overthinking got in the way, having you in my own hometown meant everything to me. Looking at this reminds me to always love you the way you deserve.",
-  },
-],
+    {
+      image: "moment1",
+      title: "The first time I saw you",
+      timestamp: "30 Sep · Train Journey",
+      location: "On the Train",
+      tag: "First meet",
+      hearts: 28,
+      caption:
+        "After all those endless chats where four hours felt like four minutes, finally seeing you in person on that train felt unreal. My heart was racing, and for the first time, there was no screen between us.",
+    },
+    {
+      image: "moment2",
+      title: "Your first rose and sweets",
+      timestamp: "30 Sep · First Gift",
+      location: "Right Beside You",
+      tag: "Sweet beginnings",
+      hearts: 34,
+      caption:
+        "Handing you your first rose and the sweets I brought for you—watching that shy, genuine smile light up your face made every bit of nervousness disappear.",
+    },
+    {
+      image: "moment4",
+      title: "Our very first ride together",
+      timestamp: "01 Oct · Early Morning",
+      location: "Kochi to Munnar",
+      tag: "First ride",
+      hearts: 42,
+      caption:
+        "Cold morning air, the open road ahead of us, and you sitting right behind me on the scooter. Having you that close felt like the safest, happiest place in the world.",
+    },
+    {
+      image: "moment3",
+      title: "Our first mirror picture",
+      timestamp: "01 Oct · Together",
+      location: "In the Same Frame",
+      tag: "Favorite frame",
+      hearts: 39,
+      caption:
+        "Standing side by side in front of the mirror, finally seeing us together in real life instead of miles apart. I still look back at this photo whenever I miss you.",
+    },
+    {
+      image: "moment5",
+      title: "Chasing Neelakurinji in Munnar",
+      timestamp: "01 Oct · Unforgettable",
+      location: "Munnar, Kerala",
+      tag: "First trip",
+      hearts: 56,
+      caption:
+        "Going all the way from Kochi to Munnar just to see the Neelakurinji bloom with you. That trip—and the day before it—will always be the happiest memory I carry in my heart.",
+    },
+    {
+      image: "moment6",
+      title: "When you came to Thalassery",
+      timestamp: "My Hometown",
+      location: "Thalassery, Kannur",
+      tag: "My homeland",
+      hearts: 48,
+      caption:
+        "Even though that day didn’t go the way I hoped and my overthinking got in the way, having you in my own hometown meant everything to me. Looking at this reminds me to always love you the way you deserve.",
+    },
+    {
+      image: "moment7",
+      title: "A whole day in your world",
+      timestamp: "22 Nov · Kuttippuram",
+      location: "College, Mall & Movie",
+      tag: "Our day out",
+      hearts: 52,
+      caption:
+        "Traveling to Kuttippuram just to be with you—seeing your college, sitting next to you in the movie theater, and wandering around the mall together. Being part of your everyday places made me feel so close to you.",
+    },
+    {
+      image: "moment8",
+      title: "Cafe talks & station goodbyes",
+      timestamp: "22 Nov · Evening",
+      location: "Cafe & Kuttippuram Railway Station",
+      tag: "Simple & real",
+      hearts: 60,
+      caption:
+        "From sharing quiet laughs at the cafe to just sitting side by side at the railway station talking until it was time to leave. No matter where we are, the best part of any day is always just sitting next to you and talking.",
+    },
+  ],
 
   /* ── 10. SCRATCH-TO-REVEAL SECRETS ───────────────────────────────────────── */
   secrets: [
     {
       hint: "Tap to reveal secret memory #1",
       secret:
-        "That first day we met, when you looked back at my eyes in the bed i lost my control then i take a decision",
+        "That first day we met, when you looked back at my eyes in the bed i lost my control ",
     },
     {
       hint: "Tap to reveal secret thought #2",
@@ -324,11 +356,7 @@ const CONFIG = {
       "This letter holds all the words my voice could never find enough quiet to say...",
     greeting: "My dearest Hrithu,",
     paragraphs: [
-      "On December 28, the universe orchestrated its greatest miracle: it brought you into this world. And in all the vastness of time and space, I was lucky enough to be the one who gets to love you.",
-      "I still remember the first time you laughed without holding back. You crinkled your nose, covered your face with your hands, and in that exact second, my entire world quietly shifted on its axis. Since then, loving you has been the easiest, most natural instinct of my life.",
-      "It is in the quiet moments that I fall for you all over again: sharing hot tea when the monsoon rain hits the window, driving in the cool night breeze while you rest your hand on mine, and hearing your cute sleepy voice whenever I call you early in the morning.",
-      "You have taught me what home really means. It isn't a building or a city; home is wherever you are breathing next to me. Your kindness to the world inspires me every day, and your happiness will forever be my top priority.",
-      "My promise to you on your birthday is timeless: I will love you through every season of life. In our celebrations, in our quiet struggles, in sleepy Sunday mornings, and in midnight adventures.",
+      "Ente Hrithu ottum expect cheyyathe ente ee cheriye life lek oru Hey message ill nammal ithrayum connect avum ennu njn orikalum vicharichathe alla. adyam kanumbol jada ayi thoni enkilum arodum call samsarikathe njn entho ninnod samsarichu arodum kittatha oru comfort enik ninnil kitty athond thanne enik bayankara pedi ayirunnu enik ninnod ishtam thonuoo athum enne hurt cheyunee pole avasanikkuoo idk but njn oru karyame chindhichullu nammlil aaru feelings catch cheythalum enik ente kuttavum koravum ellam ninnod paranje nammal set avvu . njn ente bestfriends nod polum parayathe health issue ninnod thorannu paranjath ...... 27/11/2026 enik eni ee letter ezhuthan pattum thonunilla , karanjond annu njn ith ezuthunnath njn idunna efforts eni ariyam but njn ath ninnod parayan nikkathilla njn orikalum ithu pole present cheyyan alla aghrahiche but ..... i think this is the end of my dreams by always i love u ❤",
     ],
     signoff:
       "Happy 24th Birthday, my Hrithu. Forever and unconditionally yours. ❤️",
@@ -1681,7 +1709,7 @@ export default function BirthdayForHrithu() {
              ═══════════════════════════════════════════════════════════════ */}
           <section
             id="moments-section"
-            className="max-w-5xl mx-auto px-4 space-y-8"
+            className="max-w-5xl mx-auto px-4 space-y-10 overflow-x-clip"
           >
             <SectionHead
               icon={<Camera className="w-3.5 h-3.5" />}
@@ -1689,61 +1717,82 @@ export default function BirthdayForHrithu() {
               title="Our little moments, timestamped forever"
               sub="Tap any polaroid to open the full memory."
             />
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-3">
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14 pt-8">
               {moments.map((m, i) => (
-                <div
-                  key={m.id}
-                  className="bd-polaroid"
-                  style={
-                    {
-                      ["--r" as string]: `${[-2, 2.5, -1.5, 2][i % 4]}deg`,
-                    } as React.CSSProperties
-                  }
-                >
-                  <div className="bd-tape" />
-                  <button
-                    onClick={() => setSelectedPhoto(m.id)}
-                    className="relative block w-full overflow-hidden rounded aspect-[4/3] group"
-                    aria-label={`Open ${m.title}`}
+                <div key={m.id} className="relative">
+                  {/* Hanging fairy light wire across the top of each photo */}
+                  <div className="bd-wire flex items-center justify-between px-3">
+                    {[0, 1, 2, 3].map((bulbIdx) => (
+                      <Heart
+                        key={bulbIdx}
+                        className="bd-heart-bulb w-3.5 h-3.5 fill-rose-400 text-amber-200 -mt-0.5"
+                        style={{
+                          animationDelay: `${(i * 0.4 + bulbIdx * 0.55) % 2.4}s`,
+                        }}
+                      />
+                    ))}
+                  </div>
+
+                  {/* Hard-copy Polaroid card */}
+                  <div
+                    className="bd-hardcopy relative"
+                    style={
+                      {
+                        ["--r" as string]: `${[-2.2, 2, -1.6, 2.4, -1.8, 1.5][i % 6]}deg`,
+                      } as React.CSSProperties
+                    }
                   >
-                    <img
-                      src={imageFor(m.image)}
-                      alt={m.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition duration-500"
-                    />
-                    <span className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white">
-                      <Maximize2 className="w-6 h-6" />
-                    </span>
-                  </button>
-                  <div className="mt-3 space-y-1.5">
-                    <div
-                      className="flex items-center gap-1 text-[11px] font-mono font-semibold"
-                      style={{ color: "#be185d" }}
+                    {/* Wooden clothespin */}
+                    <div className="bd-clip" />
+
+                    {/* Photo frame */}
+                    <button
+                      onClick={() => setSelectedPhoto(m.id)}
+                      className="relative block w-full overflow-hidden bg-stone-200 aspect-[4/3] group shadow-inner"
+                      aria-label={`Open ${m.title}`}
                     >
-                      <Clock className="w-3 h-3" />
-                      {m.timestamp}
-                    </div>
-                    <h3 className="bd-display font-bold text-[15px] leading-snug text-stone-900">
-                      {m.title}
-                    </h3>
-                    <div className="flex items-center gap-1 text-[11px] text-stone-600">
-                      <MapPin className="w-3 h-3 shrink-0" />
-                      <span className="truncate">{m.location}</span>
-                    </div>
-                    <p className="text-xs text-stone-700 italic bd-display leading-relaxed line-clamp-3">
-                      “{m.caption}”
-                    </p>
-                    <div className="pt-2 flex items-center justify-between border-t border-stone-200">
-                      <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-rose-100 text-rose-700">
-                        {m.tag}
+                      <img
+                        src={imageFor(m.image)}
+                        alt={m.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                      />
+                      <span className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white">
+                        <Maximize2 className="w-6 h-6" />
                       </span>
-                      <button
-                        onClick={() => likeMoment(m.id)}
-                        className="flex items-center gap-1 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 rounded-full transition"
+                    </button>
+
+                    {/* Polaroid bottom caption area */}
+                    <div className="mt-3.5 px-1 space-y-1.5">
+                      <div
+                        className="flex items-center gap-1 text-[11px] font-mono font-semibold"
+                        style={{ color: "#be185d" }}
                       >
-                        <Heart className="w-3.5 h-3.5 fill-rose-500 text-rose-500" />
-                        {m.hearts}
-                      </button>
+                        <Clock className="w-3 h-3" />
+                        {m.timestamp}
+                      </div>
+                      <h3 className="bd-display font-bold text-[15px] leading-snug text-stone-900">
+                        {m.title}
+                      </h3>
+                      <div className="flex items-center gap-1 text-[11px] text-stone-500">
+                        <MapPin className="w-3 h-3 shrink-0" />
+                        <span className="truncate">{m.location}</span>
+                      </div>
+                      <p className="text-xs text-stone-700 italic bd-display leading-relaxed line-clamp-3">
+                        “{m.caption}”
+                      </p>
+                      <div className="pt-2.5 mt-2 flex items-center justify-between border-t border-stone-200/80">
+                        <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-rose-100 text-rose-700">
+                          {m.tag}
+                        </span>
+                        <button
+                          onClick={() => likeMoment(m.id)}
+                          className="flex items-center gap-1 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 rounded-full transition"
+                        >
+                          <Heart className="w-3.5 h-3.5 fill-rose-500 text-rose-500" />
+                          {m.hearts}
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -1751,62 +1800,68 @@ export default function BirthdayForHrithu() {
             </div>
           </section>
 
+          {/* Opened Hard-Copy Polaroid Modal */}
           {selectedPhoto !== null &&
             (() => {
               const m = moments.find((x) => x.id === selectedPhoto)!;
               return (
                 <div
-                  className="bd-overlay"
+                  className="bd-overlay p-4 flex items-center justify-center"
                   onClick={() => setSelectedPhoto(null)}
                 >
                   <div
-                    className="bd-card relative max-w-2xl w-full overflow-hidden !p-0 bd-fade"
+                    className="relative max-w-lg w-full bg-[#fffefb] p-3.5 sm:p-5 pb-6 rounded-[4px] shadow-2xl border border-stone-200 bd-fade max-h-[92vh] overflow-y-auto"
                     onClick={(e) => e.stopPropagation()}
                   >
+                    {/* Close button */}
                     <button
-                      className="bd-close z-10"
+                      className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-stone-900/75 hover:bg-stone-900 text-white flex items-center justify-center transition"
                       onClick={() => setSelectedPhoto(null)}
                       aria-label="Close"
                     >
-                      <X className="w-5 h-5" />
+                      <X className="w-4 h-4" />
                     </button>
-                    <div className="max-h-[50vh] overflow-hidden">
+
+                    {/* Properly aligned photo container (no awkward cropping) */}
+                    <div className="w-full bg-stone-100 border border-stone-200/80 flex items-center justify-center overflow-hidden">
                       <img
                         src={imageFor(m.image)}
                         alt={m.title}
-                        className="w-full h-full object-cover"
+                        className="w-full max-h-[55vh] object-contain mx-auto block"
                       />
                     </div>
-                    <div className="p-6 space-y-3">
-                      <div
-                        className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono"
-                        style={{ color: "var(--accent)" }}
-                      >
+
+                    {/* Hard-copy print footer */}
+                    <div className="pt-4 px-1 space-y-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-rose-700">
                         <span className="flex items-center gap-1.5">
                           <Clock className="w-3.5 h-3.5" />
                           {m.timestamp}
                         </span>
-                        <span className="flex items-center gap-1.5">
+                        <span className="flex items-center gap-1.5 text-stone-500">
                           <MapPin className="w-3.5 h-3.5" />
                           {m.location}
                         </span>
                       </div>
-                      <h3 className="bd-display text-2xl font-bold bd-text">
+
+                      <h3 className="bd-display text-xl sm:text-2xl font-bold text-stone-900">
                         {m.title}
                       </h3>
-                      <p className="text-sm bd-muted leading-relaxed italic bd-display">
+
+                      <p className="text-sm text-stone-700 leading-relaxed italic bd-display">
                         “{m.caption}”
                       </p>
-                      <div
-                        className="pt-3 flex items-center justify-between border-t"
-                        style={{ borderColor: "var(--border)" }}
-                      >
-                        <span className="bd-chip">{m.tag}</span>
+
+                      <div className="pt-3 flex items-center justify-between border-t border-stone-200">
+                        <span className="text-[11px] uppercase font-bold tracking-wider px-2.5 py-1 rounded bg-rose-100 text-rose-700">
+                          {m.tag}
+                        </span>
                         <button
-                          className="bd-btn !py-1.5 !px-4 text-xs"
+                          className="flex items-center gap-1.5 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 px-4 py-1.5 rounded-full transition"
                           onClick={() => likeMoment(m.id)}
                         >
-                          <Heart className="w-4 h-4" /> Loved ({m.hearts})
+                          <Heart className="w-3.5 h-3.5 fill-white" /> Loved (
+                          {m.hearts})
                         </button>
                       </div>
                     </div>
@@ -1819,7 +1874,7 @@ export default function BirthdayForHrithu() {
               6. SCRATCH-TO-REVEAL SECRETS
               ✏️ CONFIG.secrets
              ═══════════════════════════════════════════════════════════════ */}
-          <section
+          {/* <section
             id="secrets-section"
             className="max-w-5xl mx-auto px-4 space-y-6"
           >
@@ -1867,9 +1922,291 @@ export default function BirthdayForHrithu() {
                 </button>
               ))}
             </div>
+          </section> */}
+
+          {/* ═══════════════════════════════════════════════════════════════
+              7. OUR JOURNEY TIMELINE
+              ✏️ CONFIG.journey
+             ═══════════════════════════════════════════════════════════════ */}
+          {/* <section
+            id="journey-section"
+            className="max-w-4xl mx-auto px-4 space-y-10"
+          >
+            <SectionHead
+              icon={<Compass className="w-3.5 h-3.5" />}
+              chip="Chronological journey"
+              title="How our love unfolded"
+              sub="Step by step, every milestone turned ordinary time into forever."
+            />
+            <div
+              className="relative border-l-2 ml-4 sm:ml-36 space-y-8 sm:space-y-12"
+              style={{ borderColor: "var(--border)" }}
+            >
+              {CONFIG.journey.map((m, idx) => {
+                const Icon = ICONS[m.icon] ?? Heart;
+                return (
+                  <div key={idx} className="relative pl-6 sm:pl-8 group">
+                    <div className="bd-dot">
+                      <span />
+                    </div>
+                    <div
+                      className="hidden sm:block absolute -left-40 top-1 text-right w-32 text-xs font-mono font-bold"
+                      style={{ color: "var(--accent)" }}
+                    >
+                      {m.date}
+                    </div>
+                    <div className="bd-card bd-hover p-5">
+                      <div
+                        className="sm:hidden text-xs font-mono font-semibold mb-1"
+                        style={{ color: "var(--accent)" }}
+                      >
+                        {m.date}
+                      </div>
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <h3 className="bd-display text-lg font-bold bd-text flex items-center gap-2">
+                          <Icon className="w-4 h-4" />
+                          {m.title}
+                        </h3>
+                        <span className="bd-chip !text-[10px] !py-0.5">
+                          {m.tag}
+                        </span>
+                      </div>
+                      <p className="text-sm bd-muted leading-relaxed">
+                        {m.description}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section> */}
+
+          {/* ═══════════════════════════════════════════════════════════════
+              8. REASONS I LOVE YOU
+              ✏️ CONFIG.reasonsTitle, CONFIG.reasons
+             ═══════════════════════════════════════════════════════════════ */}
+          {/* <section
+            id="reasons-section"
+            className="max-w-5xl mx-auto px-4 space-y-6"
+          >
+            <SectionHead
+              icon={<Star className="w-3.5 h-3.5" />}
+              chip="Wonder of you"
+              title={CONFIG.reasonsTitle}
+            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {CONFIG.reasons.map((r, i) => (
+                <div key={i} className="bd-card bd-hover p-5 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span
+                      className="bd-display text-4xl font-bold"
+                      style={{ color: "var(--accent)", opacity: 0.35 }}
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <Heart
+                      className="w-4 h-4"
+                      style={{ color: "var(--accent)" }}
+                    />
+                  </div>
+                  <h3 className="bd-display text-lg font-bold bd-text">
+                    {r.title}
+                  </h3>
+                  <p className="text-sm bd-muted leading-relaxed">{r.text}</p>
+                </div>
+              ))}
+            </div>
+          </section> */}
+
+          {/* ═══════════════════════════════════════════════════════════════
+              9. THE BIRTHDAY LETTER (wax seal)
+              ✏️ CONFIG.letter
+             ═══════════════════════════════════════════════════════════════ */}
+          <section id="letter-section" className="max-w-3xl mx-auto px-4">
+            {!letterOpen ? (
+              /* === CLOSED SEALED ENVELOPE === */
+              <div className="bd-envelope-wrap px-6 pt-28 pb-8 text-center">
+                {/* Top triangular flap */}
+                <div className="bd-envelope-flap">
+                  <div className="bd-envelope-flap-inner" />
+                </div>
+
+                {/* Wax seal centered on the flap tip */}
+                <div className="relative z-20 -mt-10 mb-5">
+                  <button
+                    className="bd-wax-seal-btn"
+                    onClick={() => {
+                      setLetterOpen(true);
+                      toast("💌 Wax seal broken — read with love ❤️");
+                    }}
+                    aria-label="Break the wax seal"
+                  >
+                    
+                  </button>
+                </div>
+
+                {/* Envelope front details */}
+                <div className="relative z-10 space-y-2.5">
+                  <p className="text-[11px] uppercase tracking-[0.22em] font-mono text-amber-950/60">
+                    For {CONFIG.herName} · Open with love
+                  </p>
+                  <h2
+                    className="bd-script text-3xl sm:text-4xl"
+                    style={{ color: "#7f1d1d" }}
+                  >
+                    {CONFIG.letter.title}
+                  </h2>
+                  {/* <p className="max-w-sm mx-auto text-xs sm:text-sm text-stone-700 italic bd-display">
+                    “{CONFIG.letter.teaser}”
+                  </p> */}
+                  <p className="pt-2 text-[11px] font-mono text-rose-800/80 animate-pulse">
+                    Tap the wax seal to open the letter
+                  </p>
+                </div>
+              </div>
+            ) : (
+              /* === OPENED REAL PAPER HANDWRITTEN LETTER === */
+              <div className="bd-real-paper px-6 py-10 sm:px-14 sm:py-14">
+                {/* Top date / stamp header */}
+                <div className="flex items-center justify-between border-b border-amber-900/15 pb-3 mb-7 text-xs font-mono text-amber-950/60">
+                  <span>{CONFIG.letter.sub}</span>
+                  <span className="text-rose-800 font-semibold">28 Dec</span>
+                </div>
+
+                {/* Handwritten letter body */}
+                <div className="bd-handwriting space-y-5">
+                  <p className="text-2xl sm:text-3xl font-bold text-rose-950">
+                    {CONFIG.letter.greeting}
+                  </p>
+
+                  {CONFIG.letter.paragraphs.map((p, i) => (
+                    <p key={i}>{p}</p>
+                  ))}
+
+                  <div className="pt-4 text-right">
+                    <p className="text-2xl sm:text-3xl font-bold text-rose-950">
+                      {CONFIG.letter.signoff}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Bottom fold-back footer */}
+                <div className="mt-10 pt-4 flex justify-between items-center text-xs font-mono text-amber-950/60 border-t border-amber-900/15">
+                  <span>{CONFIG.letter.footer}</span>
+                  <button
+                    className="font-semibold text-rose-800 hover:underline cursor-pointer"
+                    onClick={() => setLetterOpen(false)}
+                  >
+                    Fold back into envelope
+                  </button>
+                </div>
+              </div>
+            )}
           </section>
 
-          
+          {/* ═══════════════════════════════════════════════════════════════
+              10. COUPLE QUIZ
+              ✏️ CONFIG.quiz  (correct = number of the right option, from 0)
+             ═══════════════════════════════════════════════════════════════ */}
+          <section
+            id="quiz-section"
+            className="max-w-3xl mx-auto px-4 space-y-6"
+          >
+            <SectionHead
+              icon={<CheckCircle className="w-3.5 h-3.5" />}
+              chip="Couple trivia"
+              title="How well do you know our story?"
+            />
+            <div className="space-y-4">
+              {CONFIG.quiz.map((q, qi) => {
+                const sel = quizAnswers[qi];
+                return (
+                  <div key={qi} className="bd-card p-5 space-y-3">
+                    <h3 className="bd-display text-lg font-bold bd-text">
+                      {q.question}
+                    </h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {q.options.map((opt, oi) => {
+                        const chosen = sel === oi;
+                        const right = oi === q.correct;
+                        const cls = chosen
+                          ? right
+                            ? "bd-opt bd-right"
+                            : "bd-opt bd-wrong"
+                          : "bd-opt";
+                        return (
+                          <button
+                            key={oi}
+                            className={cls}
+                            onClick={() => {
+                              setQuizAnswers((a) => ({ ...a, [qi]: oi }));
+                              if (right) {
+                                fireParty(false);
+                                toast("💖 Correct! You know us so well!");
+                              } else toast("Hmm, try another one 💕");
+                            }}
+                          >
+                            <span className="font-mono opacity-60 mr-2">
+                              {String.fromCharCode(65 + oi)}.
+                            </span>
+                            {opt}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* ═══════════════════════════════════════════════════════════════
+              11. WISH JAR
+              ✏️ CONFIG.wishes (she can also add her own on the page)
+             ═══════════════════════════════════════════════════════════════ */}
+          <section
+            id="wishes-section"
+            className="max-w-3xl mx-auto px-4 space-y-6"
+          >
+            <SectionHead
+              icon={<Gift className="w-3.5 h-3.5" />}
+              chip="Time-capsule jar"
+              title="Drop a birthday wish into the jar"
+              sub="Leave a secret wish or dream for the year ahead."
+            />
+            <form onSubmit={addWish} className="flex gap-2">
+              <input
+                className="bd-input flex-1"
+                type="text"
+                value={newWish}
+                onChange={(e) => setNewWish(e.target.value)}
+                placeholder={`Type a wish for ${CONFIG.herName}'s next year...`}
+              />
+              <button type="submit" className="bd-btn">
+                <Sparkles className="w-4 h-4" />
+                <span className="hidden sm:inline">Drop in jar</span>
+              </button>
+            </form>
+            <div className="space-y-2">
+              {wishes.map((w) => (
+                <div
+                  key={w.id}
+                  className="bd-card-soft p-3.5 flex items-start justify-between gap-3 text-sm bd-fade"
+                >
+                  <div className="flex items-start gap-2.5">
+                    <Sparkles
+                      className="w-4 h-4 shrink-0 mt-0.5"
+                      style={{ color: "var(--gold)" }}
+                    />
+                    <p className="bd-text">{w.text}</p>
+                  </div>
+                  <span className="text-[10px] bd-muted font-mono shrink-0">
+                    {w.author}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </section>
 
           {/* ═══════════════════════════════════════════════════════════════
               12. THE FINAL QUESTION 💍
