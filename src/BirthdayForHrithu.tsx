@@ -4,6 +4,7 @@ import React, {
   useRef,
   useMemo,
   useCallback,
+  memo,
 } from "react";
 import {
   Heart,
@@ -48,37 +49,29 @@ import cafe2 from "./assets/cafe2.JPG";
 
 /* ════════════════════════════════════════════════════════════════════════════
    ✏️  CUSTOMIZE EVERYTHING HERE  ✏️
-   ────────────────────────────────────────────────────────────────────────────
-   Every text, photo, date, song and colour-free setting lives in this one
-   CONFIG object. You normally never need to touch anything below it.
-   • Photos  → put your pictures in  /public/photos/  and change the paths
-               (or paste any https:// image link).
-   • Texts   → just edit the quoted strings.
-   • Icons   → journey/openWhen "icon" accepts: compass, gift, heart, star,
-               sparkles, mail, moon, sun, coffee
    ════════════════════════════════════════════════════════════════════════════ */
 const CONFIG = {
   /* ── 1. BASICS ───────────────────────────────────────────────────────────── */
   herName: "Hrithu",
-  age: 24, // 🎂 the age she is turning
-  birthday: { year: 2026, month: 12, day: 28 }, // site unlocks at midnight of this date
-  togetherSince: "2026-09-05", // used for the "days loving you" counter
-  passcode: "5611", // secret key to peek before the birthday
+  age: 24,
+  birthday: { year: 2026, month: 12, day: 28 },
+  togetherSince: "2026-09-05",
+  passcode: "5611",
   showDevControls: true, // ⚠️ set to false before you send it to her!
-  defaultMode: "dark" as "dark" | "light", // starting light/dark mode
+  defaultMode: "dark" as "dark" | "light",
 
   /* ── 2. PHOTOS ───────────────────────────────────────────────────────────── */
   images: {
-    hero: "./assets/hrithu.png", // big photo at the top
-    songCover: "/photos/stargazing.jpg", // small cover art in the song section
-    moment1: train, // polaroid 1
-    moment2: rose, // polaroid 2
-    moment3: mirror, // polaroid 3
-    moment4: ride, // polaroid 4
-    moment5: kurinji, // polaroid 5
-    moment6: tly, // polaroid 6
-    moment7: cafe1, // polaroid 6
-    moment8: cafe2, // polaroid 6
+    hero: "./assets/hrithu.png",
+    songCover: "/photos/stargazing.jpg",
+    moment1: train,
+    moment2: rose,
+    moment3: mirror,
+    moment4: ride,
+    moment5: kurinji,
+    moment6: tly,
+    moment7: cafe1,
+    moment8: cafe2,
   },
 
   /* ── 3. LOCKED COUNTDOWN SCREEN ──────────────────────────────────────────── */
@@ -90,13 +83,12 @@ const CONFIG = {
       "Every tick of the clock is another quiet reminder of how grateful I am that you were born into this world. Until then, rest easy knowing you are cherished beyond words.",
   },
 
-  /* ── 4. HERO (top of the page) ───────────────────────────────────────────── */
+  /* ── 4. HERO ─────────────────────────────────────────────────────────────── */
   hero: {
     ribbon: "Dec 28 · A day made for you",
     tag: "For my beloved",
     quote:
       "In a world of billions, my soul recognized you the second you smiled. Today is about celebrating the rarest, sweetest soul I have ever known.",
-    // {days} is replaced with the real number of days since "togetherSince"
     stats: [
       { value: "{days}+", label: "Days loving you" },
       { value: "Infinite", label: "Laughs & inside jokes" },
@@ -105,19 +97,19 @@ const CONFIG = {
     ],
   },
 
-  /* ── 5. HER FAVOURITE SONG 🎵 ────────────────────────────────────────────── */
+  /* ── 5. SONG ─────────────────────────────────────────────────────────────── */
   song: {
     title: "Samjhawan",
     artist: "Arijit Singh & Shreya Ghoshal",
     dedication: "For You My Love...",
-    src: "./assets/song.mp3", // or import songFile from './assets/song.mp3' and use src: songFile
+    src: "./assets/song.mp3",
     lines: [
       "The way your nose crinkles when you laugh is my favourite masterpiece.",
       "I loved you yesterday, I love you still, I always have, I always will.",
     ],
   },
 
-  /* ── 6. HEARTBEAT CARD ───────────────────────────────────────────────────── */
+  /* ── 6. HEARTBEAT ────────────────────────────────────────────────────────── */
   heartbeat: {
     title: "Touch & feel my heartbeat",
     text: "Press and hold below to hear how my heart races whenever you are near.",
@@ -172,7 +164,7 @@ const CONFIG = {
     },
   ],
 
-  /* ── 9. POLAROID MOMENTS 📸 (add / remove freely) ───────────────────────── */
+  /* ── 9. POLAROID MOMENTS ─────────────────────────────────────────────────── */
   moments: [
     {
       image: "moment1",
@@ -256,7 +248,7 @@ const CONFIG = {
     },
   ],
 
-  /* ── 10. SCRATCH-TO-REVEAL SECRETS ───────────────────────────────────────── */
+  /* ── 10. SECRETS (section currently disabled) ────────────────────────────── */
   secrets: [
     {
       hint: "Tap to reveal secret memory #1",
@@ -275,7 +267,7 @@ const CONFIG = {
     },
   ],
 
-  /* ── 11. OUR JOURNEY TIMELINE (icon: compass|gift|heart|star|sparkles) ───── */
+  /* ── 11. JOURNEY (section currently disabled) ────────────────────────────── */
   journey: [
     {
       date: "September 2023",
@@ -319,7 +311,7 @@ const CONFIG = {
     },
   ],
 
-  /* ── 12. REASONS I LOVE YOU ──────────────────────────────────────────────── */
+  /* ── 12. REASONS (section currently disabled) ────────────────────────────── */
   reasonsTitle: "6 reasons you are my world",
   reasons: [
     {
@@ -348,7 +340,7 @@ const CONFIG = {
     },
   ],
 
-  /* ── 13. THE BIRTHDAY LETTER (cream paper with wax seal) ─────────────────── */
+  /* ── 13. THE BIRTHDAY LETTER ─────────────────────────────────────────────── */
   letter: {
     title: "A birthday letter for Hrithu",
     sub: "Confidential · For her eyes only",
@@ -363,7 +355,7 @@ const CONFIG = {
     footer: "December 28 · Birthday edition",
   },
 
-  /* ── 14. COUPLE QUIZ (correct = index of the right option, starting at 0) ── */
+  /* ── 14. QUIZ ────────────────────────────────────────────────────────────── */
   quiz: [
     {
       question: "What is Hrithu's ultimate comfort treat on a cozy day?",
@@ -397,7 +389,7 @@ const CONFIG = {
     },
   ],
 
-  /* ── 15. WISH JAR (starting wishes — she can add more on the page) ───────── */
+  /* ── 15. WISH JAR ────────────────────────────────────────────────────────── */
   wishes: [
     {
       text: "To travel to our dream destination together and take a thousand candid pictures.",
@@ -433,37 +425,32 @@ const CONFIG = {
 /* ─────────────────────────────── helpers ─────────────────────────────── */
 type Mode = "dark" | "light";
 
-const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
-  compass: Compass,
-  gift: Gift,
-  heart: Heart,
-  star: Star,
-  sparkles: Sparkles,
-  mail: Mail,
-  moon: Moon,
-  sun: Sun,
-  coffee: Coffee,
-};
-
 const ordinal = (n: number) => {
   const s = ["th", "st", "nd", "rd"];
   const v = n % 100;
   return n + (s[(v - 20) % 10] || s[v] || s[0]);
 };
 
+// "journey-section" removed: that section is commented out, so the button did nothing.
 const SECTIONS = [
   { id: "hero-section", label: "Greeting" },
   { id: "song-section", label: "Our Song 🎵" },
   { id: "cake-section", label: "Make a Wish 🎂" },
   { id: "letters-section", label: "Open When 💌" },
   { id: "moments-section", label: "Moments 📸" },
-  { id: "journey-section", label: "Our Journey" },
   { id: "letter-section", label: "Love Letter" },
   { id: "quiz-section", label: "Quiz 🎯" },
 ];
 
 const imageFor = (key: string) =>
   (CONFIG.images as Record<string, string>)[key] ?? key;
+
+const formatTime = (sec: number) => {
+  if (!sec || isNaN(sec)) return "0:00";
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${s < 10 ? "0" : ""}${s}`;
+};
 
 /* ─────────────────────────── confetti engine ─────────────────────────── */
 type Piece = {
@@ -483,7 +470,8 @@ type Piece = {
   sway: number;
 };
 
-// 💗 love palette — every popper piece is a heart in one of these shades
+const MAX_PIECES = 600; // hard cap → keeps frame rate smooth on phones
+
 const PARTY_COLORS = [
   "#ff4d8d",
   "#f43f5e",
@@ -538,9 +526,54 @@ function drawPiece(ctx: CanvasRenderingContext2D, p: Piece) {
   ctx.restore();
 }
 
+const mkPiece = (
+  x: number,
+  y: number,
+  vx: number,
+  vy: number,
+  g = 0.28,
+  drag = 0.985,
+): Piece => ({
+  x,
+  y,
+  vx,
+  vy,
+  g,
+  drag,
+  rot: Math.random() * 6,
+  vr: (Math.random() - 0.5) * 0.4,
+  size: Math.random() * 14 + 14,
+  color: PARTY_COLORS[Math.floor(Math.random() * PARTY_COLORS.length)],
+  shape: "heart",
+  age: 0,
+  max: 220 + Math.random() * 120,
+  sway: Math.random() * 6,
+});
+
+const playPop = () => {
+  try {
+    const AC = window.AudioContext || (window as any).webkitAudioContext;
+    const ctx = new AC();
+    const len = ctx.sampleRate * 0.25;
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++)
+      d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const g = ctx.createGain();
+    g.gain.value = 0.35;
+    src.connect(g);
+    g.connect(ctx.destination);
+    src.start();
+    window.setTimeout(() => ctx.close().catch(() => {}), 600);
+  } catch {
+    /* sound is optional */
+  }
+};
+
 /* ═════════════════════════════════ COMPONENT ═════════════════════════════ */
 export default function BirthdayForHrithu() {
-  /* ── birthday date / countdown ── */
   const birthdayDate = useMemo(
     () =>
       new Date(
@@ -582,7 +615,6 @@ export default function BirthdayForHrithu() {
   const [lyricIndex, setLyricIndex] = useState(0);
   const [heartbeatActive, setHeartbeatActive] = useState(false);
   const [bpm, setBpm] = useState(112);
-  const [scratched, setScratched] = useState<Record<number, boolean>>({});
   const [foreverAccepted, setForeverAccepted] = useState(false);
   const [noPos, setNoPos] = useState({ x: 0, y: 0 });
   const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});
@@ -600,6 +632,7 @@ export default function BirthdayForHrithu() {
     seconds: 0,
   });
   const [partyCannons, setPartyCannons] = useState(false);
+  const [songPlaying, setSongPlaying] = useState(false);
 
   /* ── refs ── */
   const bgCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -607,6 +640,7 @@ export default function BirthdayForHrithu() {
   const piecesRef = useRef<Piece[]>([]);
   const confettiLoopRef = useRef<number | null>(null);
   const partyTimersRef = useRef<number[]>([]);
+  const audioRef = useRef<HTMLAudioElement>(null);
 
   const heartCtxRef = useRef<AudioContext | null>(null);
   const heartIntervalRef = useRef<number | null>(null);
@@ -618,8 +652,28 @@ export default function BirthdayForHrithu() {
     toastTimerRef.current = window.setTimeout(() => setToastMessage(""), 3800);
   }, []);
 
-  /* ── countdown ── */
+  /* ── fonts: loaded once via <link> instead of a render-blocking @import ── */
   useEffect(() => {
+    const id = "bd-fonts";
+    if (document.getElementById(id)) return;
+    const pre1 = document.createElement("link");
+    pre1.rel = "preconnect";
+    pre1.href = "https://fonts.googleapis.com";
+    const pre2 = document.createElement("link");
+    pre2.rel = "preconnect";
+    pre2.href = "https://fonts.gstatic.com";
+    pre2.crossOrigin = "anonymous";
+    const link = document.createElement("link");
+    link.id = id;
+    link.rel = "stylesheet";
+    link.href =
+      "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700&display=swap";
+    document.head.append(pre1, pre2, link);
+  }, []);
+
+  /* ── countdown: only runs while locked (no more re-render every second) ── */
+  useEffect(() => {
+    if (isUnlocked) return;
     const tick = () => {
       const diff = birthdayDate.getTime() - Date.now();
       if (diff <= 0) {
@@ -637,15 +691,16 @@ export default function BirthdayForHrithu() {
     tick();
     const id = window.setInterval(tick, 1000);
     return () => window.clearInterval(id);
-  }, [birthdayDate]);
+  }, [birthdayDate, isUnlocked]);
 
-  /* ── ambient background: petals, hearts & fireflies ── */
+  /* ── ambient background (lighter: fewer items, no shadowBlur, ~30fps) ── */
   useEffect(() => {
     const canvas = bgCanvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     let raf = 0;
+    let last = 0;
     let w = (canvas.width = window.innerWidth);
     let h = (canvas.height = window.innerHeight);
     const onResize = () => {
@@ -654,7 +709,7 @@ export default function BirthdayForHrithu() {
     };
     window.addEventListener("resize", onResize);
 
-    const items = Array.from({ length: 60 }, (_, i) => ({
+    const items = Array.from({ length: 34 }, (_, i) => ({
       x: Math.random() * w,
       y: Math.random() * h,
       r: Math.random() * 2.4 + 0.8,
@@ -665,13 +720,16 @@ export default function BirthdayForHrithu() {
       rot: Math.random() * 360,
     }));
 
-    const draw = () => {
+    const draw = (now: number) => {
+      raf = requestAnimationFrame(draw);
+      if (now - last < 33) return; // ~30fps is plenty for slow drifting
+      last = now;
       ctx.clearRect(0, 0, w, h);
-      const t = Date.now() / 1000;
+      const t = now / 1000;
       items.forEach((p) => {
-        p.y += p.vy * 0.8;
-        p.x += Math.sin(t * 0.8 + p.phase) * 0.45;
-        p.rot += 0.6;
+        p.y += p.vy * 1.6;
+        p.x += Math.sin(t * 0.8 + p.phase) * 0.9;
+        p.rot += 1.2;
         if (p.y > h + 20) {
           p.y = -12;
           p.x = Math.random() * w;
@@ -694,25 +752,39 @@ export default function BirthdayForHrithu() {
           ctx.ellipse(0, 0, p.r * 2.8, p.r * 1.5, 0, 0, Math.PI * 2);
           ctx.fill();
         } else {
+          // cheap "glow": a faint big circle + a bright small one (no shadowBlur)
+          ctx.fillStyle = `rgba(253,224,138,${p.op * 0.25})`;
+          ctx.beginPath();
+          ctx.arc(0, 0, p.r * 3, 0, Math.PI * 2);
+          ctx.fill();
           ctx.fillStyle = `rgba(253,224,138,${p.op})`;
-          ctx.shadowBlur = 10;
-          ctx.shadowColor = "rgba(251,191,36,0.9)";
           ctx.beginPath();
           ctx.arc(0, 0, p.r, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.restore();
       });
-      raf = requestAnimationFrame(draw);
     };
-    draw();
+    raf = requestAnimationFrame(draw);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
     };
   }, []);
 
-  /* ── 🎉 CONFETTI / PARTY POPPER ENGINE (full-screen) ── */
+  /* ── confetti canvas size (set only on resize, NOT every frame) ── */
+  useEffect(() => {
+    const size = () => {
+      const c = confettiCanvasRef.current;
+      if (!c) return;
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+    };
+    size();
+    window.addEventListener("resize", size);
+    return () => window.removeEventListener("resize", size);
+  }, []);
+
   const startConfettiLoop = useCallback(() => {
     if (confettiLoopRef.current !== null) return;
     const canvas = confettiCanvasRef.current;
@@ -720,8 +792,8 @@ export default function BirthdayForHrithu() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     const step = () => {
-      const W = (canvas.width = window.innerWidth);
-      const H = (canvas.height = window.innerHeight);
+      const W = canvas.width;
+      const H = canvas.height;
       ctx.clearRect(0, 0, W, H);
       const alive: Piece[] = [];
       for (const p of piecesRef.current) {
@@ -750,62 +822,12 @@ export default function BirthdayForHrithu() {
   const addPieces = useCallback(
     (n: number, make: () => Piece) => {
       const list = piecesRef.current;
-      for (let i = 0; i < n && list.length < 1400; i++) list.push(make());
+      for (let i = 0; i < n && list.length < MAX_PIECES; i++) list.push(make());
       startConfettiLoop();
     },
     [startConfettiLoop],
   );
 
-  const mkPiece = (
-    x: number,
-    y: number,
-    vx: number,
-    vy: number,
-    g = 0.28,
-    drag = 0.985,
-  ): Piece => {
-    const shapes: Piece["shape"][] = ["heart"]; // all hearts ❤️
-    return {
-      x,
-      y,
-      vx,
-      vy,
-      g,
-      drag,
-      rot: Math.random() * 6,
-      vr: (Math.random() - 0.5) * 0.4,
-      size: Math.random() * 14 + 14,
-      color: PARTY_COLORS[Math.floor(Math.random() * PARTY_COLORS.length)],
-      shape: shapes[Math.floor(Math.random() * shapes.length)],
-      age: 0,
-      max: 260 + Math.random() * 160,
-      sway: Math.random() * 6,
-    };
-  };
-
-  const playPop = () => {
-    try {
-      const AC = window.AudioContext || (window as any).webkitAudioContext;
-      const ctx = new AC();
-      const len = ctx.sampleRate * 0.25;
-      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-      const d = buf.getChannelData(0);
-      for (let i = 0; i < len; i++)
-        d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
-      const src = ctx.createBufferSource();
-      src.buffer = buf;
-      const g = ctx.createGain();
-      g.gain.value = 0.35;
-      src.connect(g);
-      g.connect(ctx.destination);
-      src.start();
-      window.setTimeout(() => ctx.close().catch(() => {}), 600);
-    } catch {
-      /* sound is optional */
-    }
-  };
-
-  /** 🎊 Big celebration: cannons from both corners + bursts + a long confetti rain. */
   const fireParty = useCallback(
     (long = true) => {
       const W = window.innerWidth,
@@ -819,7 +841,7 @@ export default function BirthdayForHrithu() {
         for (const side of [0, 1]) {
           const ox = side ? W + 4 : -4;
           const base = side ? -Math.PI * 0.64 : -Math.PI * 0.36;
-          addPieces(110, () => {
+          addPieces(60, () => {
             const a = base + (Math.random() - 0.5) * 0.7;
             const sp = Math.random() * 15 + 12;
             return mkPiece(ox, H + 4, Math.cos(a) * sp, Math.sin(a) * sp);
@@ -827,7 +849,7 @@ export default function BirthdayForHrithu() {
         }
       };
       const burst = (cx: number, cy: number) => {
-        addPieces(120, () => {
+        addPieces(70, () => {
           const a = Math.random() * Math.PI * 2;
           const sp = Math.random() * 11 + 3;
           return mkPiece(
@@ -851,10 +873,9 @@ export default function BirthdayForHrithu() {
       later(1400, () => burst(W * 0.75, H * 0.28));
       later(1900, cannon);
       later(2400, () => burst(W / 2, H * 0.22));
-      // gentle confetti rain from the top of the whole page
-      for (let t = 0; t < 7000; t += 140) {
+      for (let t = 0; t < 6000; t += 200) {
         later(t, () =>
-          addPieces(6, () =>
+          addPieces(4, () =>
             mkPiece(
               Math.random() * W,
               -20,
@@ -887,7 +908,6 @@ export default function BirthdayForHrithu() {
     toast(
       `🎉 Happy ${ordinal(CONFIG.age)} Birthday, ${CONFIG.herName}! Wish sent to the stars 💖`,
     );
-    // window.setTimeout(() => setBannerOpen(false), 20000);
   };
 
   /* ── passcode ── */
@@ -902,52 +922,40 @@ export default function BirthdayForHrithu() {
     } else setPasscodeError("That key is not right. Try again, my love 💭");
   };
 
-  /* ── 🎵 YouTube song (controlled through the iframe postMessage API) ── */
-  const audioRef = useRef(null);
-  const [songPlaying, setSongPlaying] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [currentTime, setCurrentTime] = useState("0:00");
-  const [duration, setDuration] = useState("0:00");
-
-  const formatTime = (sec) => {
-    if (!sec || isNaN(sec)) return "0:00";
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60);
-    return `${m}:${s < 10 ? "0" : ""}${s}`;
-  };
-
-  const toggleSong = () => {
+  /* ── 🎵 song (time/progress live in their own small components now) ── */
+  const toggleSong = useCallback(() => {
     const audio = audioRef.current;
     if (!audio) return;
-
     if (audio.paused) {
-      audio.play();
-      setSongPlaying(true);
+      audio
+        .play()
+        .then(() => setSongPlaying(true))
+        .catch(() => {});
     } else {
       audio.pause();
       setSongPlaying(false);
     }
-  };
+  }, []);
 
-  const handleTimeUpdate = () => {
-    const audio = audioRef.current;
-    if (!audio || !audio.duration) return;
-    setProgress((audio.currentTime / audio.duration) * 100);
-    setCurrentTime(formatTime(audio.currentTime));
-  };
+  // rotate the lyric line while the song plays
+  useEffect(() => {
+    if (!songPlaying) return;
+    const id = window.setInterval(
+      () => setLyricIndex((i) => (i + 1) % CONFIG.song.lines.length),
+      6000,
+    );
+    return () => window.clearInterval(id);
+  }, [songPlaying]);
 
-  const handleLoadedMetadata = () => {
-    const audio = audioRef.current;
-    if (audio) setDuration(formatTime(audio.duration));
-  };
-
-  const handleSeek = (e) => {
-    const audio = audioRef.current;
-    if (!audio || !audio.duration) return;
-    const pct = Number(e.target.value);
-    audio.currentTime = (pct / 100) * audio.duration;
-    setProgress(pct);
-  };
+  // equalizer bars: heights are fixed once, animation is pure CSS
+  const eqBars = useMemo(
+    () =>
+      Array.from({ length: 28 }, (_, i) => ({
+        delay: `${i * 55}ms`,
+        dur: `${0.7 + ((i * 37) % 10) / 14}s`,
+      })),
+    [],
+  );
 
   /* ── 💓 heartbeat sound ── */
   const startHeartbeat = () => {
@@ -1022,13 +1030,18 @@ export default function BirthdayForHrithu() {
     setActiveSection(id);
   };
 
-  /* ── small actions ── */
-  const likeMoment = (id: number) => {
-    setMoments((prev) =>
-      prev.map((m) => (m.id === id ? { ...m, hearts: m.hearts + 1 } : m)),
-    );
-    toast("💖 Added love to this memory!");
-  };
+  /* ── small actions (stable callbacks so memoized cards don't re-render) ── */
+  const likeMoment = useCallback(
+    (id: number) => {
+      setMoments((prev) =>
+        prev.map((m) => (m.id === id ? { ...m, hearts: m.hearts + 1 } : m)),
+      );
+      toast("💖 Added love to this memory!");
+    },
+    [toast],
+  );
+  const openPhoto = useCallback((id: number) => setSelectedPhoto(id), []);
+
   const addWish = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newWish.trim()) return;
@@ -1042,14 +1055,10 @@ export default function BirthdayForHrithu() {
   const dodgeNo = () =>
     setNoPos({ x: (Math.random() - 0.5) * 180, y: (Math.random() - 0.5) * 90 });
 
-  const heroStats = CONFIG.hero.stats.map((s) => ({
-    ...s,
-    value: s.value.replace("{days}", String(daysTogether)),
-  }));
   const floatingHearts = useMemo(
     () =>
-      Array.from({ length: 12 }, (_, i) => ({
-        left: `${(i * 8.3 + Math.random() * 6) % 100}%`,
+      Array.from({ length: 8 }, (_, i) => ({
+        left: `${(i * 12.5 + Math.random() * 6) % 100}%`,
         delay: `${Math.random() * 6}s`,
         dur: `${7 + Math.random() * 6}s`,
         size: 12 + Math.random() * 16,
@@ -1062,7 +1071,6 @@ export default function BirthdayForHrithu() {
     <div className="bd-root" data-mode={mode}>
       <ThemeStyles />
 
-      {/* 🌸 / ❄️ ambient background canvas (petals & fireflies, or snow) */}
       <canvas
         ref={bgCanvasRef}
         className="fixed inset-0 pointer-events-none z-0 opacity-80"
@@ -1070,7 +1078,6 @@ export default function BirthdayForHrithu() {
       <div className="bd-glow bd-glow-a" />
       <div className="bd-glow bd-glow-b" />
 
-      {/* 🎊 full-screen confetti layer – sits above EVERYTHING */}
       <canvas
         ref={confettiCanvasRef}
         className="fixed inset-0 pointer-events-none z-[90]"
@@ -1082,7 +1089,6 @@ export default function BirthdayForHrithu() {
         </>
       )}
 
-      {/* 🔔 toast */}
       {toastMessage && (
         <div className="bd-toast">
           <Sparkles
@@ -1093,7 +1099,6 @@ export default function BirthdayForHrithu() {
         </div>
       )}
 
-      {/* 🎂 big birthday banner shown right after blowing the candles */}
       {bannerOpen && (
         <div className="bd-banner" onClick={() => setBannerOpen(false)}>
           <div className="bd-banner-card">
@@ -1126,7 +1131,6 @@ export default function BirthdayForHrithu() {
             </span>
           </div>
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            {/* 🎨 Light / Dark */}
             <button
               className="bd-btn-ghost"
               onClick={() => setMode(mode === "dark" ? "light" : "dark")}
@@ -1237,10 +1241,7 @@ export default function BirthdayForHrithu() {
         </div>
       )}
 
-      {/* ═══════════════════════════════════════════════════════════════════
-          STATE 1 — LOCKED COUNTDOWN SCREEN (before the birthday)
-          ✏️ Texts: CONFIG.lock
-         ═══════════════════════════════════════════════════════════════════ */}
+      {/* ═══════════ STATE 1 — LOCKED COUNTDOWN ═══════════ */}
       {!isUnlocked ? (
         <main className="relative z-10 min-h-[calc(100vh-64px)] flex flex-col items-center justify-center px-4 py-12">
           <div className="max-w-xl w-full text-center space-y-8">
@@ -1311,7 +1312,6 @@ export default function BirthdayForHrithu() {
         </main>
       ) : (
         <main className="relative z-10 space-y-20 sm:space-y-28 pb-24">
-          {/* ── sticky section nav ── */}
           <nav className="bd-nav no-scrollbar">
             <div className="max-w-5xl mx-auto flex items-center sm:justify-center gap-1.5 sm:gap-2 min-w-max text-xs sm:text-sm">
               {SECTIONS.map((s) => (
@@ -1326,20 +1326,20 @@ export default function BirthdayForHrithu() {
             </div>
           </nav>
 
-          {/* ═══════════════════════════════════════════════════════════════
-              1. HERO — big photo + "Happy 24th Birthday"
-              ✏️ Photo: CONFIG.images.hero · Texts: CONFIG.hero · Age: CONFIG.age
-             ═══════════════════════════════════════════════════════════════ */}
+          {/* ═══ 1. HERO ═══ */}
           <section
             id="hero-section"
             className="relative px-4 pt-2 max-w-5xl mx-auto"
           >
             <div className="bd-card bd-herocard overflow-hidden !p-0">
               <div className="relative h-80 sm:h-[460px] w-full">
+                {/* hero is above the fold → load eagerly */}
                 <img
                   src={Hero}
                   alt="Us under the stars"
                   className="w-full h-full object-cover object-center"
+                  loading="eager"
+                  decoding="async"
                 />
                 <div className="absolute inset-0 bd-hero-fade" />
                 {floatingHearts.map((h, i) => (
@@ -1361,7 +1361,6 @@ export default function BirthdayForHrithu() {
                 </div>
               </div>
               <div className="relative -mt-32 sm:-mt-40 px-6 sm:px-10 pb-10 text-center space-y-4">
-                {/* big age badge */}
                 <div className="bd-age mx-auto">
                   <span className="bd-display">{CONFIG.age}</span>
                 </div>
@@ -1383,23 +1382,11 @@ export default function BirthdayForHrithu() {
                 <p className="max-w-2xl mx-auto text-sm sm:text-lg bd-muted leading-relaxed bd-display italic">
                   “{CONFIG.hero.quote}”
                 </p>
-                {/* <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 max-w-3xl mx-auto">
-                  {heroStats.map((s) => (
-                    <div key={s.label} className="bd-card-soft p-3.5 text-center">
-                      <div className="bd-display text-xl sm:text-2xl font-bold" style={{ color: 'var(--accent)' }}>{s.value}</div>
-                      <div className="text-[11px] bd-muted uppercase tracking-wider">{s.label}</div>
-                    </div>
-                  ))}
-                </div> */}
               </div>
             </div>
           </section>
 
-          {/* ═══════════════════════════════════════════════════════════════
-              3. MAKE A WISH — cake with number candles
-              Blowing the candles = full-screen party poppers & confetti
-              ✏️ Texts: CONFIG.cake · Candle numbers come from CONFIG.age
-             ═══════════════════════════════════════════════════════════════ */}
+          {/* ═══ 3. MAKE A WISH ═══ */}
           <section id="cake-section" className="max-w-5xl mx-auto px-4">
             <div className="bd-card p-6 sm:p-10 grid md:grid-cols-2 gap-8 items-center">
               <div className="flex flex-col items-center gap-4">
@@ -1466,10 +1453,7 @@ export default function BirthdayForHrithu() {
             </div>
           </section>
 
-          {/* ═══════════════════════════════════════════════════════════════
-              2. HER FAVOURITE SONG 🎵 (YouTube) + HEARTBEAT
-              ✏️ Song id / title / artist / lyric lines: CONFIG.song
-             ═══════════════════════════════════════════════════════════════ */}
+          {/* ═══ 2. SONG + HEARTBEAT ═══ */}
           <section
             id="song-section"
             className="max-w-5xl mx-auto px-4 grid lg:grid-cols-5 gap-6"
@@ -1482,14 +1466,17 @@ export default function BirthdayForHrithu() {
                   />{" "}
                   Now playing · her favourite
                 </span>
-                <span className="text-xs font-mono bd-muted">
-                  {currentTime} / {duration}
-                </span>
+                <SongTimeText audioRef={audioRef} />
               </div>
 
               <div className="flex items-center gap-4">
                 <div className={`bd-vinyl ${songPlaying ? "bd-spin" : ""}`}>
-                  <img src={imageFor(CONFIG.images.songCover)} alt="" />
+                  <img
+                    src={imageFor(CONFIG.images.songCover)}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <i />
                 </div>
                 <div className="min-w-0 space-y-1">
@@ -1505,30 +1492,15 @@ export default function BirthdayForHrithu() {
                 </div>
               </div>
 
-              {/* Local MP3 player */}
+              {/* preload="none": the MP3 isn't downloaded until she presses play */}
               <audio
                 ref={audioRef}
                 src={Song}
-                preload="metadata"
-                onTimeUpdate={handleTimeUpdate}
-                onLoadedMetadata={handleLoadedMetadata}
+                preload="none"
                 onEnded={() => setSongPlaying(false)}
               />
 
-              {/* Progress / Seek Bar */}
-              <div className="space-y-1.5">
-                <input
-                  type="range"
-                  min="0"
-                  max="100"
-                  step="0.1"
-                  value={progress}
-                  onChange={handleSeek}
-                  aria-label="Seek song"
-                  className="w-full h-1.5 rounded-lg cursor-pointer"
-                  style={{ accentColor: "var(--accent)" }}
-                />
-              </div>
+              <SongSeek audioRef={audioRef} />
 
               <div className="flex items-center gap-4">
                 <button
@@ -1547,16 +1519,13 @@ export default function BirthdayForHrithu() {
                     className="flex items-end gap-[3px] h-6 mb-1"
                     aria-hidden
                   >
-                    {Array.from({ length: 28 }).map((_, i) => (
+                    {eqBars.map((b, i) => (
                       <span
                         key={i}
-                        className="bd-bar"
+                        className={`bd-bar ${songPlaying ? "bd-playing" : ""}`}
                         style={{
-                          height: songPlaying
-                            ? `${Math.abs(Math.sin(i * 0.9 + lyricIndex)) * 18 + 5}px`
-                            : "4px",
-                          animationDelay: `${i * 55}ms`,
-                          opacity: songPlaying ? 1 : 0.35,
+                          animationDelay: b.delay,
+                          animationDuration: b.dur,
                         }}
                       />
                     ))}
@@ -1568,7 +1537,6 @@ export default function BirthdayForHrithu() {
               </div>
             </div>
 
-            {/* heartbeat */}
             <div className="bd-card lg:col-span-2 p-6 sm:p-7 flex flex-col justify-between text-center">
               <div>
                 <span className="bd-chip">
@@ -1612,10 +1580,7 @@ export default function BirthdayForHrithu() {
             </div>
           </section>
 
-          {/* ═══════════════════════════════════════════════════════════════
-              4. "OPEN WHEN…" LETTERS
-              ✏️ CONFIG.openWhen (add or remove letters freely)
-             ═══════════════════════════════════════════════════════════════ */}
+          {/* ═══ 4. OPEN WHEN LETTERS ═══ */}
           <section
             id="letters-section"
             className="max-w-5xl mx-auto px-4 space-y-6"
@@ -1628,24 +1593,20 @@ export default function BirthdayForHrithu() {
             />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {CONFIG.openWhen.map((l, idx) => {
-                const Icon = ICONS[l.icon] ?? Mail;
-                return (
-                  <div key={l.id} className="flex flex-col items-center gap-3">
-                    <button
-                      onClick={() => setSelectedOpenWhen(idx)}
-                      className="real-envelope w-full h-36 flex items-center justify-center group cursor-pointer"
-                    >
-                      {/* Wax seal centered right on the V-flap tip */}
-                      <div className="real-wax-seal translate-y-2" />
-                    </button>
+              {CONFIG.openWhen.map((l, idx) => (
+                <div key={l.id} className="flex flex-col items-center gap-3">
+                  <button
+                    onClick={() => setSelectedOpenWhen(idx)}
+                    className="real-envelope w-full h-36 flex items-center justify-center group cursor-pointer"
+                  >
+                    <div className="real-wax-seal translate-y-2" />
+                  </button>
 
-                    <h4 className="font-handwriting font-bold text-2xl leading-tight text-center bd-text">
-                      {l.title}
-                    </h4>
-                  </div>
-                );
-              })}
+                  <h4 className="font-handwriting font-bold text-2xl leading-tight text-center bd-text">
+                    {l.title}
+                  </h4>
+                </div>
+              ))}
             </div>
           </section>
 
@@ -1661,10 +1622,8 @@ export default function BirthdayForHrithu() {
                     className="paper-sheet rounded-sm w-full max-w-lg max-h-[85vh] overflow-y-auto px-6 py-8 pl-14 sm:px-8 sm:py-10 sm:pl-16"
                     onClick={(e) => e.stopPropagation()}
                   >
-                    {/* Translucent tape strip at top */}
                     <div className="paper-tape" aria-hidden />
 
-                    {/* Close button */}
                     <button
                       onClick={() => setSelectedOpenWhen(null)}
                       aria-label="Close letter"
@@ -1673,7 +1632,6 @@ export default function BirthdayForHrithu() {
                       ✕
                     </button>
 
-                    {/* Letter header */}
                     <p className="font-handwriting text-lg text-[#7a6855] mb-1">
                       Dear {CONFIG.herName},
                     </p>
@@ -1681,7 +1639,6 @@ export default function BirthdayForHrithu() {
                       {letter.title}
                     </h3>
 
-                    {/* Handwritten body aligned to the 32px ruled lines */}
                     <div className="font-handwriting text-[22px] sm:text-[24px] leading-[32px] text-[#26201a] whitespace-pre-line">
                       {letter.teaser}
                     </div>
@@ -1689,7 +1646,6 @@ export default function BirthdayForHrithu() {
                       {letter.letter}
                     </div>
 
-                    {/* Handwritten sign-off */}
                     <div className="mt-8 text-right">
                       <p className="font-handwriting text-xl text-[#6b5a48] leading-none">
                         Always yours,
@@ -1703,10 +1659,7 @@ export default function BirthdayForHrithu() {
               );
             })()}
 
-          {/* ═══════════════════════════════════════════════════════════════
-              5. POLAROID WALL 📸
-              ✏️ Photos: CONFIG.images.moment1-4 · Texts: CONFIG.moments
-             ═══════════════════════════════════════════════════════════════ */}
+          {/* ═══ 5. POLAROID WALL ═══ */}
           <section
             id="moments-section"
             className="max-w-5xl mx-auto px-4 space-y-10 overflow-x-clip"
@@ -1720,87 +1673,17 @@ export default function BirthdayForHrithu() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14 pt-8">
               {moments.map((m, i) => (
-                <div key={m.id} className="relative">
-                  {/* Hanging fairy light wire across the top of each photo */}
-                  <div className="bd-wire flex items-center justify-between px-3">
-                    {[0, 1, 2, 3].map((bulbIdx) => (
-                      <Heart
-                        key={bulbIdx}
-                        className="bd-heart-bulb w-3.5 h-3.5 fill-rose-400 text-amber-200 -mt-0.5"
-                        style={{
-                          animationDelay: `${(i * 0.4 + bulbIdx * 0.55) % 2.4}s`,
-                        }}
-                      />
-                    ))}
-                  </div>
-
-                  {/* Hard-copy Polaroid card */}
-                  <div
-                    className="bd-hardcopy relative"
-                    style={
-                      {
-                        ["--r" as string]: `${[-2.2, 2, -1.6, 2.4, -1.8, 1.5][i % 6]}deg`,
-                      } as React.CSSProperties
-                    }
-                  >
-                    {/* Wooden clothespin */}
-                    <div className="bd-clip" />
-
-                    {/* Photo frame */}
-                    <button
-                      onClick={() => setSelectedPhoto(m.id)}
-                      className="relative block w-full overflow-hidden bg-stone-200 aspect-[4/3] group shadow-inner"
-                      aria-label={`Open ${m.title}`}
-                    >
-                      <img
-                        src={imageFor(m.image)}
-                        alt={m.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                      />
-                      <span className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white">
-                        <Maximize2 className="w-6 h-6" />
-                      </span>
-                    </button>
-
-                    {/* Polaroid bottom caption area */}
-                    <div className="mt-3.5 px-1 space-y-1.5">
-                      <div
-                        className="flex items-center gap-1 text-[11px] font-mono font-semibold"
-                        style={{ color: "#be185d" }}
-                      >
-                        <Clock className="w-3 h-3" />
-                        {m.timestamp}
-                      </div>
-                      <h3 className="bd-display font-bold text-[15px] leading-snug text-stone-900">
-                        {m.title}
-                      </h3>
-                      <div className="flex items-center gap-1 text-[11px] text-stone-500">
-                        <MapPin className="w-3 h-3 shrink-0" />
-                        <span className="truncate">{m.location}</span>
-                      </div>
-                      <p className="text-xs text-stone-700 italic bd-display leading-relaxed line-clamp-3">
-                        “{m.caption}”
-                      </p>
-                      <div className="pt-2.5 mt-2 flex items-center justify-between border-t border-stone-200/80">
-                        <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-rose-100 text-rose-700">
-                          {m.tag}
-                        </span>
-                        <button
-                          onClick={() => likeMoment(m.id)}
-                          className="flex items-center gap-1 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 rounded-full transition"
-                        >
-                          <Heart className="w-3.5 h-3.5 fill-rose-500 text-rose-500" />
-                          {m.hearts}
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <MomentCard
+                  key={m.id}
+                  m={m}
+                  i={i}
+                  onOpen={openPhoto}
+                  onLike={likeMoment}
+                />
               ))}
             </div>
           </section>
 
-          {/* Opened Hard-Copy Polaroid Modal */}
           {selectedPhoto !== null &&
             (() => {
               const m = moments.find((x) => x.id === selectedPhoto)!;
@@ -1813,7 +1696,6 @@ export default function BirthdayForHrithu() {
                     className="relative max-w-lg w-full bg-[#fffefb] p-3.5 sm:p-5 pb-6 rounded-[4px] shadow-2xl border border-stone-200 bd-fade max-h-[92vh] overflow-y-auto"
                     onClick={(e) => e.stopPropagation()}
                   >
-                    {/* Close button */}
                     <button
                       className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-stone-900/75 hover:bg-stone-900 text-white flex items-center justify-center transition"
                       onClick={() => setSelectedPhoto(null)}
@@ -1822,16 +1704,15 @@ export default function BirthdayForHrithu() {
                       <X className="w-4 h-4" />
                     </button>
 
-                    {/* Properly aligned photo container (no awkward cropping) */}
                     <div className="w-full bg-stone-100 border border-stone-200/80 flex items-center justify-center overflow-hidden">
                       <img
                         src={imageFor(m.image)}
                         alt={m.title}
+                        decoding="async"
                         className="w-full max-h-[55vh] object-contain mx-auto block"
                       />
                     </div>
 
-                    {/* Hard-copy print footer */}
                     <div className="pt-4 px-1 space-y-2.5">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-rose-700">
                         <span className="flex items-center gap-1.5">
@@ -1870,168 +1751,14 @@ export default function BirthdayForHrithu() {
               );
             })()}
 
-          {/* ═══════════════════════════════════════════════════════════════
-              6. SCRATCH-TO-REVEAL SECRETS
-              ✏️ CONFIG.secrets
-             ═══════════════════════════════════════════════════════════════ */}
-          {/* <section
-            id="secrets-section"
-            className="max-w-5xl mx-auto px-4 space-y-6"
-          >
-            <SectionHead
-              icon={<Sparkles className="w-3.5 h-3.5" />}
-              chip="Unspoken confessions"
-              title="Scratch & reveal secret notes"
-              sub="Tap each golden card to reveal something I have never told you."
-            />
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-              {CONFIG.secrets.map((n, i) => (
-                <button
-                  key={i}
-                  onClick={() => {
-                    setScratched((s) => ({ ...s, [i]: true }));
-                    if (!scratched[i])
-                      toast("✨ Secret revealed — sealed in our memory jar ❤️");
-                  }}
-                  className="bd-card bd-hover relative min-h-[170px] p-4 text-center overflow-hidden"
-                >
-                  {!scratched[i] ? (
-                    <div className="absolute inset-0 bd-foil flex flex-col items-center justify-center p-4">
-                      <Sparkles className="w-7 h-7 mb-2 animate-bounce" />
-                      <span className="text-xs font-bold tracking-wider uppercase">
-                        {n.hint}
-                      </span>
-                      <span className="text-[10px] opacity-80 mt-1">
-                        tap to scratch the foil
-                      </span>
-                    </div>
-                  ) : (
-                    <div className="bd-fade flex flex-col items-center justify-center h-full gap-2">
-                      <Heart
-                        className="w-5 h-5"
-                        style={{
-                          fill: "var(--accent)",
-                          color: "var(--accent)",
-                        }}
-                      />
-                      <p className="text-sm bd-text italic bd-display leading-relaxed">
-                        “{n.secret}”
-                      </p>
-                    </div>
-                  )}
-                </button>
-              ))}
-            </div>
-          </section> */}
-
-          {/* ═══════════════════════════════════════════════════════════════
-              7. OUR JOURNEY TIMELINE
-              ✏️ CONFIG.journey
-             ═══════════════════════════════════════════════════════════════ */}
-          {/* <section
-            id="journey-section"
-            className="max-w-4xl mx-auto px-4 space-y-10"
-          >
-            <SectionHead
-              icon={<Compass className="w-3.5 h-3.5" />}
-              chip="Chronological journey"
-              title="How our love unfolded"
-              sub="Step by step, every milestone turned ordinary time into forever."
-            />
-            <div
-              className="relative border-l-2 ml-4 sm:ml-36 space-y-8 sm:space-y-12"
-              style={{ borderColor: "var(--border)" }}
-            >
-              {CONFIG.journey.map((m, idx) => {
-                const Icon = ICONS[m.icon] ?? Heart;
-                return (
-                  <div key={idx} className="relative pl-6 sm:pl-8 group">
-                    <div className="bd-dot">
-                      <span />
-                    </div>
-                    <div
-                      className="hidden sm:block absolute -left-40 top-1 text-right w-32 text-xs font-mono font-bold"
-                      style={{ color: "var(--accent)" }}
-                    >
-                      {m.date}
-                    </div>
-                    <div className="bd-card bd-hover p-5">
-                      <div
-                        className="sm:hidden text-xs font-mono font-semibold mb-1"
-                        style={{ color: "var(--accent)" }}
-                      >
-                        {m.date}
-                      </div>
-                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <h3 className="bd-display text-lg font-bold bd-text flex items-center gap-2">
-                          <Icon className="w-4 h-4" />
-                          {m.title}
-                        </h3>
-                        <span className="bd-chip !text-[10px] !py-0.5">
-                          {m.tag}
-                        </span>
-                      </div>
-                      <p className="text-sm bd-muted leading-relaxed">
-                        {m.description}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section> */}
-
-          {/* ═══════════════════════════════════════════════════════════════
-              8. REASONS I LOVE YOU
-              ✏️ CONFIG.reasonsTitle, CONFIG.reasons
-             ═══════════════════════════════════════════════════════════════ */}
-          {/* <section
-            id="reasons-section"
-            className="max-w-5xl mx-auto px-4 space-y-6"
-          >
-            <SectionHead
-              icon={<Star className="w-3.5 h-3.5" />}
-              chip="Wonder of you"
-              title={CONFIG.reasonsTitle}
-            />
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {CONFIG.reasons.map((r, i) => (
-                <div key={i} className="bd-card bd-hover p-5 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span
-                      className="bd-display text-4xl font-bold"
-                      style={{ color: "var(--accent)", opacity: 0.35 }}
-                    >
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <Heart
-                      className="w-4 h-4"
-                      style={{ color: "var(--accent)" }}
-                    />
-                  </div>
-                  <h3 className="bd-display text-lg font-bold bd-text">
-                    {r.title}
-                  </h3>
-                  <p className="text-sm bd-muted leading-relaxed">{r.text}</p>
-                </div>
-              ))}
-            </div>
-          </section> */}
-
-          {/* ═══════════════════════════════════════════════════════════════
-              9. THE BIRTHDAY LETTER (wax seal)
-              ✏️ CONFIG.letter
-             ═══════════════════════════════════════════════════════════════ */}
+          {/* ═══ 9. THE BIRTHDAY LETTER ═══ */}
           <section id="letter-section" className="max-w-3xl mx-auto px-4">
             {!letterOpen ? (
-              /* === CLOSED SEALED ENVELOPE === */
               <div className="bd-envelope-wrap px-6 pt-28 pb-8 text-center">
-                {/* Top triangular flap */}
                 <div className="bd-envelope-flap">
                   <div className="bd-envelope-flap-inner" />
                 </div>
 
-                {/* Wax seal centered on the flap tip */}
                 <div className="relative z-20 -mt-10 mb-5">
                   <button
                     className="bd-wax-seal-btn"
@@ -2040,12 +1767,9 @@ export default function BirthdayForHrithu() {
                       toast("💌 Wax seal broken — read with love ❤️");
                     }}
                     aria-label="Break the wax seal"
-                  >
-                    
-                  </button>
+                  ></button>
                 </div>
 
-                {/* Envelope front details */}
                 <div className="relative z-10 space-y-2.5">
                   <p className="text-[11px] uppercase tracking-[0.22em] font-mono text-amber-950/60">
                     For {CONFIG.herName} · Open with love
@@ -2056,24 +1780,18 @@ export default function BirthdayForHrithu() {
                   >
                     {CONFIG.letter.title}
                   </h2>
-                  {/* <p className="max-w-sm mx-auto text-xs sm:text-sm text-stone-700 italic bd-display">
-                    “{CONFIG.letter.teaser}”
-                  </p> */}
                   <p className="pt-2 text-[11px] font-mono text-rose-800/80 animate-pulse">
                     Tap the wax seal to open the letter
                   </p>
                 </div>
               </div>
             ) : (
-              /* === OPENED REAL PAPER HANDWRITTEN LETTER === */
               <div className="bd-real-paper px-6 py-10 sm:px-14 sm:py-14">
-                {/* Top date / stamp header */}
                 <div className="flex items-center justify-between border-b border-amber-900/15 pb-3 mb-7 text-xs font-mono text-amber-950/60">
                   <span>{CONFIG.letter.sub}</span>
                   <span className="text-rose-800 font-semibold">28 Dec</span>
                 </div>
 
-                {/* Handwritten letter body */}
                 <div className="bd-handwriting space-y-5">
                   <p className="text-2xl sm:text-3xl font-bold text-rose-950">
                     {CONFIG.letter.greeting}
@@ -2090,7 +1808,6 @@ export default function BirthdayForHrithu() {
                   </div>
                 </div>
 
-                {/* Bottom fold-back footer */}
                 <div className="mt-10 pt-4 flex justify-between items-center text-xs font-mono text-amber-950/60 border-t border-amber-900/15">
                   <span>{CONFIG.letter.footer}</span>
                   <button
@@ -2104,10 +1821,7 @@ export default function BirthdayForHrithu() {
             )}
           </section>
 
-          {/* ═══════════════════════════════════════════════════════════════
-              10. COUPLE QUIZ
-              ✏️ CONFIG.quiz  (correct = number of the right option, from 0)
-             ═══════════════════════════════════════════════════════════════ */}
+          {/* ═══ 10. QUIZ ═══ */}
           <section
             id="quiz-section"
             className="max-w-3xl mx-auto px-4 space-y-6"
@@ -2160,10 +1874,7 @@ export default function BirthdayForHrithu() {
             </div>
           </section>
 
-          {/* ═══════════════════════════════════════════════════════════════
-              11. WISH JAR
-              ✏️ CONFIG.wishes (she can also add her own on the page)
-             ═══════════════════════════════════════════════════════════════ */}
+          {/* ═══ 11. WISH JAR ═══ */}
           <section
             id="wishes-section"
             className="max-w-3xl mx-auto px-4 space-y-6"
@@ -2208,10 +1919,7 @@ export default function BirthdayForHrithu() {
             </div>
           </section>
 
-          {/* ═══════════════════════════════════════════════════════════════
-              12. THE FINAL QUESTION 💍
-              ✏️ CONFIG.forever
-             ═══════════════════════════════════════════════════════════════ */}
+          {/* ═══ 12. FINAL QUESTION ═══ */}
           <section
             id="forever-section"
             className="max-w-2xl mx-auto px-4 text-center"
@@ -2270,7 +1978,6 @@ export default function BirthdayForHrithu() {
             </div>
           </section>
 
-          {/* FOOTER ✏️ CONFIG.footer */}
           <footer
             className="text-center pt-10 pb-6 border-t text-xs bd-muted space-y-2"
             style={{ borderColor: "var(--border)" }}
@@ -2294,6 +2001,164 @@ export default function BirthdayForHrithu() {
 }
 
 /* ───────────────────────── small presentational pieces ───────────────────── */
+
+/** Subscribes to the <audio> element so only these tiny components re-render on timeupdate. */
+function useAudioProgress(audioRef: React.RefObject<HTMLAudioElement>) {
+  const [state, setState] = useState({ progress: 0, cur: "0:00", dur: "0:00" });
+  useEffect(() => {
+    const a = audioRef.current;
+    if (!a) return;
+    const update = () =>
+      setState({
+        progress: a.duration ? (a.currentTime / a.duration) * 100 : 0,
+        cur: formatTime(a.currentTime),
+        dur: formatTime(a.duration),
+      });
+    a.addEventListener("timeupdate", update);
+    a.addEventListener("loadedmetadata", update);
+    a.addEventListener("durationchange", update);
+    return () => {
+      a.removeEventListener("timeupdate", update);
+      a.removeEventListener("loadedmetadata", update);
+      a.removeEventListener("durationchange", update);
+    };
+  }, [audioRef]);
+  return state;
+}
+
+function SongTimeText({
+  audioRef,
+}: {
+  audioRef: React.RefObject<HTMLAudioElement>;
+}) {
+  const { cur, dur } = useAudioProgress(audioRef);
+  return (
+    <span className="text-xs font-mono bd-muted">
+      {cur} / {dur}
+    </span>
+  );
+}
+
+function SongSeek({
+  audioRef,
+}: {
+  audioRef: React.RefObject<HTMLAudioElement>;
+}) {
+  const { progress } = useAudioProgress(audioRef);
+  const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const a = audioRef.current;
+    if (!a || !a.duration) return;
+    a.currentTime = (Number(e.target.value) / 100) * a.duration;
+  };
+  return (
+    <div className="space-y-1.5">
+      <input
+        type="range"
+        min="0"
+        max="100"
+        step="0.1"
+        value={progress}
+        onChange={handleSeek}
+        aria-label="Seek song"
+        className="w-full h-1.5 rounded-lg cursor-pointer"
+        style={{ accentColor: "var(--accent)" }}
+      />
+    </div>
+  );
+}
+
+type MomentT = (typeof CONFIG.moments)[number] & { id: number };
+
+/** Memoized so the 8 photo cards don't re-render when unrelated state changes. */
+const MomentCard = memo(function MomentCard({
+  m,
+  i,
+  onOpen,
+  onLike,
+}: {
+  m: MomentT;
+  i: number;
+  onOpen: (id: number) => void;
+  onLike: (id: number) => void;
+}) {
+  return (
+    <div className="relative">
+      <div className="bd-wire flex items-center justify-between px-3">
+        {[0, 1, 2, 3].map((bulbIdx) => (
+          <Heart
+            key={bulbIdx}
+            className="bd-heart-bulb w-3.5 h-3.5 fill-rose-400 text-amber-200 -mt-0.5"
+            style={{
+              animationDelay: `${(i * 0.4 + bulbIdx * 0.55) % 2.4}s`,
+            }}
+          />
+        ))}
+      </div>
+
+      <div
+        className="bd-hardcopy relative"
+        style={
+          {
+            ["--r" as string]: `${[-2.2, 2, -1.6, 2.4, -1.8, 1.5][i % 6]}deg`,
+          } as React.CSSProperties
+        }
+      >
+        <div className="bd-clip" />
+
+        <button
+          onClick={() => onOpen(m.id)}
+          className="relative block w-full overflow-hidden bg-stone-200 aspect-[4/3] group shadow-inner"
+          aria-label={`Open ${m.title}`}
+        >
+          {/* lazy + async decode: photos load only when scrolled near */}
+          <img
+            src={imageFor(m.image)}
+            alt={m.title}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+          />
+          <span className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white">
+            <Maximize2 className="w-6 h-6" />
+          </span>
+        </button>
+
+        <div className="mt-3.5 px-1 space-y-1.5">
+          <div
+            className="flex items-center gap-1 text-[11px] font-mono font-semibold"
+            style={{ color: "#be185d" }}
+          >
+            <Clock className="w-3 h-3" />
+            {m.timestamp}
+          </div>
+          <h3 className="bd-display font-bold text-[15px] leading-snug text-stone-900">
+            {m.title}
+          </h3>
+          <div className="flex items-center gap-1 text-[11px] text-stone-500">
+            <MapPin className="w-3 h-3 shrink-0" />
+            <span className="truncate">{m.location}</span>
+          </div>
+          <p className="text-xs text-stone-700 italic bd-display leading-relaxed line-clamp-3">
+            “{m.caption}”
+          </p>
+          <div className="pt-2.5 mt-2 flex items-center justify-between border-t border-stone-200/80">
+            <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-rose-100 text-rose-700">
+              {m.tag}
+            </span>
+            <button
+              onClick={() => onLike(m.id)}
+              className="flex items-center gap-1 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 rounded-full transition"
+            >
+              <Heart className="w-3.5 h-3.5 fill-rose-500 text-rose-500" />
+              {m.hearts}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+});
+
 function SectionHead({
   icon,
   chip,
@@ -2319,8 +2184,8 @@ function SectionHead({
   );
 }
 
-/** 🎂 Hand-drawn SVG cake with number candles (shows the age). Colours follow the theme. */
-function CakeSvg({
+/** 🎂 SVG cake with number candles. */
+const CakeSvg = memo(function CakeSvg({
   age,
   blown,
   onFlameClick,
@@ -2344,19 +2209,16 @@ function CakeSvg({
       <ellipse cx="160" cy="305" rx="150" ry="16" fill="rgba(0,0,0,.25)" />
       <ellipse cx="160" cy="292" rx="140" ry="16" fill="#e5e7eb" />
       <ellipse cx="160" cy="288" rx="140" ry="16" fill="#f9fafb" />
-      {/* bottom tier */}
       <rect x="40" y="200" width="240" height="84" rx="12" fill={tier1} />
       <path
         d="M40 212 q15 26 30 0 q15 30 30 0 q15 24 30 0 q15 30 30 0 q15 24 30 0 q15 30 30 0 q15 24 30 0 q15 26 20 0 v-14 h-240 z"
         fill={frosting}
       />
-      {/* top tier */}
       <rect x="80" y="136" width="160" height="70" rx="12" fill={tier2} />
       <path
         d="M80 148 q13 24 27 0 q13 28 27 0 q13 22 27 0 q13 28 27 0 q13 22 26 0 q13 26 26 0 v-12 h-160 z"
         fill={frosting}
       />
-      {/* decorations */}
       {[60, 100, 140, 180, 220, 260].map((x, i) => (
         <circle key={x} cx={x} cy={262 - (i % 2) * 4} r="7" fill="#e11d48" />
       ))}
@@ -2380,7 +2242,6 @@ function CakeSvg({
       >
         Happy Birthday
       </text>
-      {/* number candles */}
       {digits.map((d, i) => {
         const cx = startX + i * 34;
         return (
@@ -2450,30 +2311,25 @@ function CakeSvg({
       })}
     </svg>
   );
-}
+});
 
 /* ════════════════════════════════════════════════════════════════════════════
-   🎨 THEME STYLES — 2 palettes: dark | light
-   Change colours here if you ever want a different palette.
+   🎨 THEME STYLES — memoized so the <style> is never re-processed on re-render
    ════════════════════════════════════════════════════════════════════════════ */
-function ThemeStyles() {
+const ThemeStyles = memo(function ThemeStyles() {
   return (
     <style>{`
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700&display=swap');
-
 .bd-root{
-  --bg:#12060f; --bg2:#240a22; --card:rgba(44,15,40,.72); --card2:rgba(255,255,255,.05);
+  --bg:#12060f; --bg2:#240a22; --card:rgba(44,15,40,.86); --card2:rgba(255,255,255,.05);
   --border:rgba(244,114,182,.28); --text:#fff0f6; --muted:#e0b4c8; --accent:#f43f7a; --accent2:#ff8fb1;
   --gold:#fcd88a; --on-accent:#fff; --shadow:0 20px 50px -20px rgba(244,63,122,.35);
   position:relative; min-height:100vh; overflow-x:hidden; color:var(--text);
   font-family:'Inter',system-ui,sans-serif;
   background:radial-gradient(1200px 700px at 15% -10%, var(--bg2), transparent 60%),
              radial-gradient(900px 600px at 100% 40%, color-mix(in srgb,var(--accent) 14%,transparent), transparent 60%), var(--bg);
-  transition:background .6s ease,color .4s ease;
 }
-/* 🌸 light */
 .bd-root[data-mode=light]{
-  --bg:#fff6f8; --bg2:#ffe1ea; --card:rgba(255,255,255,.82); --card2:rgba(244,63,122,.06);
+  --bg:#fff6f8; --bg2:#ffe1ea; --card:rgba(255,255,255,.92); --card2:rgba(244,63,122,.06);
   --border:rgba(225,29,100,.2); --text:#4a1330; --muted:#86556d; --accent:#e11d64; --accent2:#f472a6;
   --gold:#b7791f; --shadow:0 20px 50px -25px rgba(225,29,100,.35);
 }
@@ -2482,12 +2338,15 @@ function ThemeStyles() {
 .bd-script{font-family:'Dancing Script',cursive;font-weight:700}
 .bd-text{color:var(--text)} .bd-muted{color:var(--muted)}
 .bd-grad-text{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-.bd-glow{position:fixed;border-radius:9999px;filter:blur(150px);pointer-events:none;z-index:0;opacity:.35}
-.bd-glow-a{top:-100px;left:15%;width:520px;height:520px;background:var(--accent)}
-.bd-glow-b{bottom:5%;right:10%;width:560px;height:560px;background:var(--accent2);opacity:.2}
 
-.bd-card{background:var(--card);border:1px solid var(--border);border-radius:1.75rem;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow);transition:transform .3s,border-color .3s,box-shadow .3s}
-.bd-card-soft{background:var(--card2);border:1px solid var(--border);border-radius:1.25rem;backdrop-filter:blur(8px)}
+/* glows: radial gradients instead of filter:blur(150px) – hugely cheaper on GPU */
+.bd-glow{position:fixed;border-radius:9999px;pointer-events:none;z-index:0;opacity:.3}
+.bd-glow-a{top:-200px;left:5%;width:760px;height:760px;background:radial-gradient(circle,var(--accent),transparent 68%)}
+.bd-glow-b{bottom:-100px;right:0;width:800px;height:800px;background:radial-gradient(circle,var(--accent2),transparent 68%);opacity:.18}
+
+/* cards: no backdrop-filter (was blurring behind dozens of cards while scrolling) */
+.bd-card{background:var(--card);border:1px solid var(--border);border-radius:1.75rem;box-shadow:var(--shadow);transition:transform .3s,border-color .3s,box-shadow .3s}
+.bd-card-soft{background:var(--card2);border:1px solid var(--border);border-radius:1.25rem}
 .bd-hover:hover{transform:translateY(-4px);border-color:var(--accent)}
 .bd-chip{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .85rem;border-radius:9999px;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);border:1px solid var(--border)}
 .bd-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.5rem;border-radius:1rem;font-weight:600;font-size:.875rem;color:var(--on-accent);background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 60%,#7c2d92));box-shadow:0 10px 25px -10px var(--accent);transition:transform .2s,filter .2s;cursor:pointer;border:0}
@@ -2499,32 +2358,36 @@ function ThemeStyles() {
 .bd-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
 .bd-input::placeholder{color:var(--muted);opacity:.7}
 .bd-close{position:absolute;top:1rem;right:1rem;padding:.5rem;border-radius:9999px;background:rgba(0,0,0,.45);color:#fff;border:0;cursor:pointer}
-.bd-overlay{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(0,0,0,.72);backdrop-filter:blur(8px)}
+.bd-overlay{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(0,0,0,.78)}
 
-.bd-header{position:sticky;top:0;z-index:40;padding:.7rem 1rem;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
-.bd-nav{position:sticky;top:57px;z-index:30;padding:.55rem 1rem;overflow-x:auto;background:color-mix(in srgb,var(--bg) 75%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.bd-header{position:sticky;top:0;z-index:40;padding:.7rem 1rem;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.bd-nav{position:sticky;top:57px;z-index:30;padding:.55rem 1rem;overflow-x:auto;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
 .bd-navbtn{padding:.4rem .9rem;border-radius:9999px;font-weight:500;color:var(--muted);background:transparent;border:0;cursor:pointer;white-space:nowrap;transition:all .2s}
 .bd-navbtn:hover{color:var(--text)} .bd-navbtn.bd-active{color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 6px 16px -6px var(--accent)}
 .no-scrollbar::-webkit-scrollbar{display:none} .no-scrollbar{scrollbar-width:none}
 
-.bd-toast{position:fixed;bottom:1.5rem;right:1rem;left:1rem;margin-inline:auto;max-width:28rem;z-index:95;display:flex;gap:.6rem;align-items:center;padding:.8rem 1.1rem;border-radius:1rem;background:var(--card);border:1px solid var(--border);color:var(--text);backdrop-filter:blur(14px);box-shadow:var(--shadow);animation:bdFade .4s ease}
+/* skip rendering work for far-away sections until they're near the viewport */
+#moments-section,#quiz-section,#wishes-section,#forever-section{content-visibility:auto;contain-intrinsic-size:auto 800px}
+
+.bd-toast{position:fixed;bottom:1.5rem;right:1rem;left:1rem;margin-inline:auto;max-width:28rem;z-index:95;display:flex;gap:.6rem;align-items:center;padding:.8rem 1.1rem;border-radius:1rem;background:var(--card);border:1px solid var(--border);color:var(--text);box-shadow:var(--shadow);animation:bdFade .4s ease}
 @media(min-width:640px){.bd-toast{left:auto;right:1.5rem;margin:0}}
 .bd-banner{position:fixed;inset:0;z-index:85;display:flex;align-items:center;justify-content:center;padding:1rem;pointer-events:auto;cursor:pointer;background:radial-gradient(circle at center,rgba(0,0,0,.45),rgba(0,0,0,.1) 70%)}
-.bd-banner-card{text-align:center;padding:2rem 2.2rem;border-radius:2rem;background:var(--card);border:1px solid var(--border);backdrop-filter:blur(18px);box-shadow:0 30px 80px -20px var(--accent);animation:bdPop .7s cubic-bezier(.2,1.4,.4,1) both;max-width:34rem}
+.bd-banner-card{text-align:center;padding:2rem 2.2rem;border-radius:2rem;background:var(--card);border:1px solid var(--border);box-shadow:0 30px 80px -20px var(--accent);animation:bdPop .7s cubic-bezier(.2,1.4,.4,1) both;max-width:34rem}
 .bd-fade{animation:bdFade .5s ease both}
 
 .bd-herocard{background:var(--bg)}
 .bd-hero-fade{background:linear-gradient(to top,var(--bg) 0%,color-mix(in srgb,var(--bg) 55%,transparent) 45%,transparent 100%)}
-.bd-floaty{position:absolute;bottom:-20px;animation:bdFloat linear infinite;opacity:0;pointer-events:none}
+.bd-floaty{position:absolute;bottom:-20px;animation:bdFloat linear infinite;opacity:0;pointer-events:none;will-change:transform,opacity}
 .bd-age{position:relative;display:inline-flex;align-items:center;justify-content:center;width:6.5rem;height:6.5rem;border-radius:9999px;font-size:3.4rem;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 25%,transparent),0 20px 50px -10px var(--accent);animation:bdBeat 2.4s ease-in-out infinite}
 
 .bd-vinyl{position:relative;flex-shrink:0;width:5.5rem;height:5.5rem;border-radius:9999px;overflow:hidden;border:3px solid #111;box-shadow:0 10px 25px -8px rgba(0,0,0,.6)}
 .bd-vinyl img{width:100%;height:100%;object-fit:cover}
 .bd-vinyl i{position:absolute;inset:0;margin:auto;width:1.1rem;height:1.1rem;border-radius:9999px;background:var(--bg);border:2px solid #111}
 .bd-spin{animation:bdSpin 5s linear infinite}
-.bd-video{position:relative;aspect-ratio:16/9;border-radius:1.25rem;overflow:hidden;border:1px solid var(--border);background:#000}
-.bd-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.bd-bar{display:block;width:4px;border-radius:9999px;background:linear-gradient(to top,var(--accent),var(--accent2));transition:height .3s}
+
+/* equalizer: pure-CSS transform animation (no JS, no layout) */
+.bd-bar{display:block;width:4px;height:100%;border-radius:9999px;background:linear-gradient(to top,var(--accent),var(--accent2));transform-origin:bottom;transform:scaleY(.2);animation:bdEq .9s ease-in-out infinite;animation-play-state:paused;opacity:.4}
+.bd-bar.bd-playing{animation-play-state:running;opacity:1}
 
 .bd-heartbtn{width:7rem;height:7rem;border-radius:9999px;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:none;user-select:none;background:color-mix(in srgb,var(--accent) 14%,transparent);border:2px solid var(--accent);transition:transform .15s}
 .bd-heartbtn:active{transform:scale(.94)}
@@ -2550,8 +2413,6 @@ function ThemeStyles() {
 .bd-letter{background:linear-gradient(135deg,#fdf8ee,#f7ecd6);color:#292524;border-radius:1.75rem;border:6px double #e7d3a7;box-shadow:0 30px 60px -25px rgba(0,0,0,.55)}
 .bd-seal{margin:0 auto;width:3.8rem;height:3.8rem;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:800;color:#fde68a;background:radial-gradient(circle at 30% 30%,#c2410c,#7f1d1d);box-shadow:0 8px 18px -6px rgba(127,29,29,.7), inset 0 0 0 3px rgba(253,230,138,.25)}
 
-
-/* 🎉 party poppers in the corners */
 .bd-cannon{position:fixed;bottom:.5rem;font-size:4.2rem;z-index:91;pointer-events:none;animation:bdCannon 2.4s ease-out forwards}
 .bd-cannon-l{left:.5rem;transform-origin:bottom left}
 .bd-cannon-r{right:.5rem;transform:scaleX(-1);transform-origin:bottom right}
@@ -2561,6 +2422,7 @@ function ThemeStyles() {
 @keyframes bdFloat{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.9}100%{transform:translateY(-380px) scale(1.2);opacity:0}}
 @keyframes bdBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 @keyframes bdSpin{to{transform:rotate(360deg)}}
+@keyframes bdEq{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}
 @keyframes bdFlicker{from{transform:scale(1,1) rotate(-2deg)}to{transform:scale(.94,1.08) rotate(2deg)}}
 @keyframes bdGlowPulse{0%,100%{opacity:.6}50%{opacity:1}}
 @keyframes bdSmoke{0%{opacity:.9;transform:translateY(0)}100%{opacity:0;transform:translateY(-26px)}}
@@ -2572,4 +2434,4 @@ function ThemeStyles() {
 @media (prefers-reduced-motion:reduce){.bd-floaty,.bd-age,.bd-flame{animation:none}}
     `}</style>
   );
-}
+});
